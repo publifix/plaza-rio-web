@@ -23,8 +23,8 @@ export function whatsappHref(): string {
 }
 
 /** Enlace tel: o '' si no hay teléfono. */
-export function telefonoHref(): string {
-  const n = digitos(site.contacto.telefono);
+export function telefonoHref(valor: string): string {
+  const n = digitos(valor);
   return n ? `tel:+52${n.slice(-10)}` : '';
 }
 

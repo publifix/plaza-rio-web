@@ -39,7 +39,7 @@ const centro: Record<string, unknown> = {
   geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng },
 };
 if (imagen) centro.image = imagen;
-if (site.contacto.telefono) centro.telephone = `+52${site.contacto.telefono.replace(/\D/g, '').slice(-10)}`;
+if (site.contacto.telefonos[0]) centro.telephone = `+52${site.contacto.telefonos[0].replace(/\D/g, '').slice(-10)}`;
 if (site.plaza.horarioSchema.length) centro.openingHours = site.plaza.horarioSchema;
 
 const faq = {
