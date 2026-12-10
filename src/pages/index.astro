@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import BandaDatos from '../components/BandaDatos.astro';
+import LaPlaza from '../components/LaPlaza.astro';
+import PorQue from '../components/PorQue.astro';
+import Vecinos from '../components/Vecinos.astro';
+import Espacios from '../components/Espacios.astro';
+import Ubicacion from '../components/Ubicacion.astro';
+import Proceso from '../components/Proceso.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
+import { site } from '../site.config';
+import { url } from '../lib/utils';
+import { preguntasFrecuentes } from '../lib/preguntas';
+
+const inicio = new URL(url('/'), Astro.site).href;
+const d = site.direccion;
+const imagen = site.medios.heroDron
+  ? new URL(url(`${site.medios.heroDron}-1920.webp`), Astro.site).href
+  : undefined;
+
+const centro: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ShoppingCenter',
+  name: site.nombre,
+  url: inicio,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: d.calleSchema,
+    addressLocality: d.ciudad,
+    addressRegion: d.estado,
+    postalCode: d.cp,
+    addressCountry: d.pais,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng },
+};
+if (imagen) centro.image = imagen;
+if (site.contacto.telefono) centro.telephone = `+52${site.contacto.telefono.replace(/\D/g, '').slice(-10)}`;
+if (site.plaza.horarioSchema.length) centro.openingHours = site.plaza.horarioSchema;
+
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: preguntasFrecuentes().map((p) => ({
+    '@type': 'Question',
+    name: p.pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: p.respuesta },
+  })),
+};
+---
+
+<Base
+  title="Locales en renta en Boca del Río | Plaza Rio"
+  description="Rente un local en Plaza Rio, sobre el Blvd. Miguel Alemán en Boca del Río, Ver. Bancos, estacionamiento y vigilancia 24 h. Agende su visita."
+  jsonLd={[centro, faq]}
+>
+  <Nav />
+  <main id="contenido" tabindex="-1">
+    <Hero />
+    <BandaDatos />
+    <LaPlaza />
+    <PorQue />
+    <Vecinos />
+    <Espacios />
+    <Ubicacion />
+    <Proceso />
+    <Preguntas />
+    <Contacto />
+  </main>
+  <Footer />
+  <WhatsAppFlotante />
+</Base>

@@ -1,0 +1,24 @@
+/* Plaza Rio — tokens de marca v1 */
+:root{
+  --azul-rio: #283890;
+  --azul-profundo: #1A2463;
+  --azul-brisa: #7D8DDB;
+  --azul-bruma: #E8ECF8;
+  --carbon: #231F20;
+  --piedra: #625E66;
+  --arena: #F6F2EA;
+  --blanco: #FFFFFF;
+  --sol: #F2A93B;
+  --font-display: "Josefin Sans", "Century Gothic", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+  --space-20: 80px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+}

@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { preguntasFrecuentes } from '../lib/preguntas';
+
+const preguntas = preguntasFrecuentes();
+---
+
+<section id="preguntas" class="seccion fondo-blanco" aria-labelledby="preguntas-titulo">
+  <div class="contenedor preguntas">
+    <header class="encabezado-seccion" data-revelar>
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 id="preguntas-titulo" class="h2">Lo que nos preguntan antes de rentar</h2>
+    </header>
+
+    <div class="preguntas__lista">
+      {
+        preguntas.map((p) => (
+          <details class="pregunta">
+            <summary class="pregunta__resumen">
+              <span class="pregunta__texto">{p.pregunta}</span>
+              <Icon name="plus" class="pregunta__icono" />
+            </summary>
+            <p class="pregunta__respuesta">{p.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .preguntas {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-6) clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .preguntas__lista {
+    border-top: 1px solid var(--borde-tarjeta);
+  }
+
+  .pregunta {
+    border-bottom: 1px solid var(--borde-tarjeta);
+  }
+
+  .pregunta__resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 64px;
+    padding-block: var(--space-4);
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    transition: color var(--dur-estado) ease;
+  }
+
+  .pregunta__resumen::-webkit-details-marker {
+    display: none;
+  }
+
+  .pregunta__resumen:hover {
+    color: var(--azul-rio);
+  }
+
+  .pregunta__resumen :global(.pregunta__icono) {
+    flex: none;
+    color: var(--azul-rio);
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .pregunta[open] .pregunta__resumen :global(.pregunta__icono) {
+    transform: rotate(45deg);
+  }
+
+  .pregunta__respuesta {
+    max-width: 62ch;
+    padding-block-end: var(--space-6);
+    padding-inline-end: var(--space-10);
+    color: var(--piedra);
+  }
+
+  @media (max-width: 899px) {
+    .preguntas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+/**
+ * Tarjeta de local (BRAND.md, Componentes base). Se alimenta de src/data/locales.json.
+ * Formato: { "clave": "A-12", "m2": 42, "planta": "Planta baja", "estado": "disponible" | "ocupado", "detalles": "url opcional" }
+ */
+import Icon from './Icon.astro';
+import { cifra, url } from '../lib/utils';
+
+interface Props {
+  clave: string;
+  m2?: number | null;
+  planta?: string;
+  estado: 'disponible' | 'ocupado';
+  detalles?: string;
+}
+
+const { clave, m2, planta, estado, detalles } = Astro.props;
+const href = detalles || url('/#contacto');
+---
+
+<article class="local">
+  <div class="local__cabeza">
+    <h3 class="local__nombre">Local {clave}</h3>
+    <span class:list={['pildora', estado === 'disponible' ? 'pildora--disponible' : 'pildora--ocupado']}>
+      {estado === 'disponible' ? 'Disponible' : 'Ocupado'}
+    </span>
+  </div>
+  <p class="local__meta">
+    {[m2 ? `${cifra(m2)} m²` : '', planta].filter(Boolean).join(' · ')}
+  </p>
+  <a class="enlace-flecha local__enlace" href={href}>
+    Ver detalles <Icon name="arrow-right" />
+    <span class="sr-only">del local {clave}</span>
+  </a>
+</article>
+
+<style>
+  .local {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--blanco);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: var(--radius-md);
+  }
+
+  .local__cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .local__nombre {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+
+  .local__meta {
+    color: var(--piedra);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .local__enlace {
+    margin-block-start: var(--space-2);
+  }
+</style>

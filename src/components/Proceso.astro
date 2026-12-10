@@ -1,0 +1,149 @@
+---
+const pasos = [
+  {
+    titulo: 'Escríbanos.',
+    texto: 'Cuéntenos su giro y el tamaño que busca, por WhatsApp o con el formulario.',
+  },
+  {
+    titulo: 'Visite la plaza.',
+    texto: 'Le mostramos los espacios disponibles y resolvemos sus dudas en sitio.',
+  },
+  {
+    titulo: 'Reciba su propuesta.',
+    texto: 'Le enviamos condiciones y requisitos para que decida con calma.',
+  },
+  { titulo: 'Abra su negocio.', texto: 'Firmamos el contrato y le entregamos su local.' },
+];
+---
+
+<section id="proceso" class="seccion fondo-arena" aria-labelledby="proceso-titulo">
+  <div class="contenedor">
+    <header class="encabezado-seccion proceso__encabezado" data-revelar>
+      <div>
+        <span class="eyebrow">Cómo rentar</span>
+        <h2 id="proceso-titulo" class="h2">Rentar aquí es sencillo</h2>
+      </div>
+      <a class="btn proceso__cta" href="#contacto">Agendar visita</a>
+    </header>
+
+    <ol role="list" class="proceso__pasos">
+      {
+        pasos.map((p, i) => (
+          <li class="proceso__paso" data-revelar style={`--retraso:${i * 60}ms`}>
+            <span class="proceso__numero" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="h3 proceso__titulo">
+              <span class="sr-only">Paso {i + 1}: </span>
+              {p.titulo}
+            </h3>
+            <p class="proceso__texto">{p.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .proceso__encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .proceso__pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-6);
+    counter-reset: paso;
+  }
+
+  .proceso__paso {
+    position: relative;
+    padding-block-start: var(--space-6);
+  }
+
+  /* Línea que une los pasos */
+  .proceso__paso::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-6) + 27px);
+    left: 64px;
+    right: calc(-1 * var(--space-6));
+    height: 1px;
+    background: #d9d1c1;
+  }
+
+  .proceso__paso:last-child::before {
+    display: none;
+  }
+
+  .proceso__numero {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 1.5px solid var(--azul-rio);
+    border-radius: 50%;
+    background: var(--arena);
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1;
+    padding-top: 4px;
+    color: var(--azul-rio);
+  }
+
+  .proceso__titulo {
+    margin-block: var(--space-6) var(--space-2);
+  }
+
+  .proceso__texto {
+    color: var(--piedra);
+    max-width: 32ch;
+  }
+
+  @media (max-width: 899px) {
+    .proceso__pasos {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .proceso__paso {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      column-gap: var(--space-6);
+      padding-block: 0 var(--space-10);
+    }
+
+    .proceso__paso::before {
+      top: 56px;
+      bottom: 0;
+      left: 28px;
+      right: auto;
+      width: 1px;
+      height: auto;
+    }
+
+    .proceso__numero {
+      grid-row: span 2;
+    }
+
+    .proceso__titulo {
+      margin-block: 14px var(--space-2);
+    }
+
+    .proceso__paso:last-child {
+      padding-block-end: 0;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .proceso__cta {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+/**
+ * Íconos Lucide (lucide-static), trazo 1.5 px, color heredado (BRAND/SITIO: línea 1.5 px, azul-rio).
+ * Decorativos por defecto (aria-hidden). Pase `label` si el ícono comunica algo por sí solo.
+ */
+interface Props {
+  name: string;
+  size?: number;
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 24, label, class: className } = Astro.props;
+
+const iconos = import.meta.glob('/node_modules/lucide-static/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const raw = iconos[`/node_modules/lucide-static/icons/${name}.svg`];
+if (!raw) throw new Error(`Ícono Lucide no encontrado: ${name}`);
+
+const interior = raw
+  .replace(/<!--.*?-->/gs, '')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .trim();
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={interior}
+/>

@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import { whatsappHref } from '../lib/utils';
+
+const wa = whatsappHref();
+---
+
+{
+  wa && (
+    <a
+      class="wa-flotante"
+      href={wa}
+      target="_blank"
+      rel="noopener"
+      data-evento="whatsapp_click"
+      data-ubicacion="flotante"
+    >
+      <Icon name="message-circle" size={26} />
+      <span class="sr-only">Escribir por WhatsApp</span>
+    </a>
+  )
+}
+
+<style>
+  .wa-flotante {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: var(--z-flotante);
+    display: none;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--azul-rio);
+    color: var(--blanco);
+    box-shadow: 0 6px 18px rgb(26 36 99 / 0.28);
+  }
+
+  .wa-flotante:hover {
+    background: var(--azul-profundo);
+    color: var(--blanco);
+  }
+
+  @media (max-width: 899px) {
+    .wa-flotante {
+      display: grid;
+    }
+  }
+</style>

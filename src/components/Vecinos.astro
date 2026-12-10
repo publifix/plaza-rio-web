@@ -1,0 +1,80 @@
+---
+import { site } from '../site.config';
+---
+
+<section id="vecinos" class="seccion fondo-blanco" aria-labelledby="vecinos-titulo">
+  <div class="contenedor vecinos">
+    <header class="vecinos__encabezado" data-revelar>
+      <span class="eyebrow">Sus vecinos</span>
+      <h2 id="vecinos-titulo" class="h2">Ya están aquí</h2>
+      <p class="vecinos__texto texto-secundario">
+        Comparta la plaza con marcas que la gente conoce y visita seguido.
+      </p>
+    </header>
+
+    <ul role="list" class="vecinos__lista" data-revelar style="--retraso:80ms">
+      {site.vecinos.map((v) => <li class="vecinos__marca">{v}</li>)}
+    </ul>
+
+    <p class="small texto-secundario vecinos__nota">
+      Las marcas mencionadas pertenecen a sus respectivos dueños.
+    </p>
+  </div>
+</section>
+
+<style>
+  .vecinos {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-10) clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .vecinos__texto {
+    margin-block-start: var(--space-4);
+    max-width: 36ch;
+  }
+
+  .vecinos__lista {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4) 0;
+    padding-block-start: var(--space-2);
+  }
+
+  .vecinos__marca {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--carbon);
+  }
+
+  .vecinos__marca:not(:last-child)::after {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-inline: clamp(14px, 2vw, 24px);
+    border: 1.5px solid var(--azul-rio);
+    border-radius: 50%;
+    transform: translateY(-0.2em);
+  }
+
+  .vecinos__nota {
+    grid-column: 2;
+  }
+
+  @media (max-width: 899px) {
+    .vecinos {
+      grid-template-columns: 1fr;
+    }
+
+    .vecinos__nota {
+      grid-column: 1;
+    }
+  }
+</style>

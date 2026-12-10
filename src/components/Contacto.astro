@@ -1,0 +1,536 @@
+---
+import FotoArco from './FotoArco.astro';
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+import { formatoTelefono, url, whatsappHref } from '../lib/utils';
+
+const wa = whatsappHref();
+const endpoint = site.formulario.endpoint;
+
+const giros = [
+  'Alimentos y bebidas',
+  'Servicios',
+  'Salud y bienestar',
+  'Comercio',
+  'Oficina',
+  'Otro',
+];
+const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no lo sé'];
+---
+
+<section id="contacto" class="seccion fondo-rio sobre-oscuro" aria-labelledby="contacto-titulo">
+  <div class="contenedor contacto">
+    <div class="contacto__intro" data-revelar>
+      <span class="eyebrow contacto__eyebrow">Contacto</span>
+      <h2 id="contacto-titulo" class="h2">¿Listo para abrir en Plaza Rio?</h2>
+      <p class="lead contacto__texto">
+        Díganos qué negocio tiene en mente y le compartimos los espacios disponibles. Sin
+        compromiso.
+      </p>
+
+      <FotoArco
+        foto="07-papa-hijo-manos"
+        alt="Un adulto y un niño caminan tomados de la mano"
+        enfoque="45% 50%"
+        aspecto="3 / 4"
+        class="contacto__foto"
+        sizes="(min-width: 900px) 320px, 60vw"
+      />
+    </div>
+
+    <div class="contacto__panel" data-revelar style="--retraso:80ms">
+      <form
+        class="form"
+        action={endpoint || undefined}
+        method="post"
+        novalidate
+        data-formulario
+        data-endpoint={endpoint}
+        data-gracias={url('/gracias/')}
+        data-con-whatsapp={wa ? 'si' : undefined}
+      >
+        <div class="form__honeypot" aria-hidden="true">
+          <label for="f-empresa">No llene este campo</label>
+          <input id="f-empresa" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-nombre">
+            Nombre <span class="campo__req" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="campo__control"
+            id="f-nombre"
+            name="nombre"
+            type="text"
+            autocomplete="name"
+            required
+            aria-describedby="f-nombre-error"
+            data-error="Escriba su nombre."
+          />
+          <p class="campo__error" id="f-nombre-error" data-error-de="f-nombre"></p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-telefono">
+            Teléfono o WhatsApp <span class="campo__req" aria-hidden="true">*</span>
+          </label>
+          <input
+            class="campo__control"
+            id="f-telefono"
+            name="telefono"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel-national"
+            required
+            aria-describedby="f-telefono-ayuda f-telefono-error"
+            data-error="Escriba un teléfono de 10 dígitos."
+            data-telefono
+          />
+          <p class="campo__ayuda" id="f-telefono-ayuda">10 dígitos</p>
+          <p class="campo__error" id="f-telefono-error" data-error-de="f-telefono"></p>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-correo">Correo electrónico</label>
+          <input
+            class="campo__control"
+            id="f-correo"
+            name="correo"
+            type="email"
+            autocomplete="email"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="form__fila">
+          <div class="campo">
+            <label class="campo__etiqueta" for="f-giro">
+              Giro del negocio <span class="campo__req" aria-hidden="true">*</span>
+            </label>
+            <div class="campo__select">
+              <select
+                class="campo__control"
+                id="f-giro"
+                name="giro"
+                required
+                aria-describedby="f-giro-error"
+                data-error="Elija el giro de su negocio."
+              >
+                <option value="" selected disabled>Elija una opción</option>
+                {giros.map((g) => <option value={g}>{g}</option>)}
+              </select>
+              <Icon name="chevron-down" size={20} />
+            </div>
+            <p class="campo__error" id="f-giro-error" data-error-de="f-giro"></p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__etiqueta" for="f-tamano">Tamaño aproximado</label>
+            <div class="campo__select">
+              <select class="campo__control" id="f-tamano" name="tamano">
+                <option value="" selected>Elija una opción</option>
+                {tamanos.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <Icon name="chevron-down" size={20} />
+            </div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__etiqueta" for="f-mensaje">Mensaje</label>
+          <textarea
+            class="campo__control"
+            id="f-mensaje"
+            name="mensaje"
+            rows="4"
+            placeholder="Cuéntenos un poco de su negocio"></textarea>
+        </div>
+
+        <div class="campo campo--casilla">
+          <input
+            class="casilla"
+            id="f-aviso"
+            name="aviso"
+            type="checkbox"
+            value="acepto"
+            required
+            aria-describedby="f-aviso-error"
+            data-error="Acepte el aviso de privacidad para continuar."
+          />
+          <label for="f-aviso">
+            Acepto el <a href={url('/aviso-de-privacidad/')}>aviso de privacidad</a>{' '}<span class="campo__req" aria-hidden="true">*</span>
+          </label>
+          <p class="campo__error" id="f-aviso-error" data-error-de="f-aviso"></p>
+        </div>
+
+        <p class="small form__nota"><span aria-hidden="true">*</span> Campo obligatorio</p>
+
+        <button class="btn btn--acento form__enviar" type="submit" data-enviar>
+          Enviar solicitud
+        </button>
+
+        <p class="form__estado" role="status" aria-live="polite" data-estado></p>
+      </form>
+    </div>
+
+    {
+      wa && (
+        <p class="contacto__wa">
+          ¿Prefiere WhatsApp? Escríbanos al{' '}
+          <a
+            href={wa}
+            target="_blank"
+            rel="noopener"
+            data-evento="whatsapp_click"
+            data-ubicacion="contacto"
+          >
+            {formatoTelefono(site.contacto.whatsapp)}
+          </a>
+          .
+        </p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-10) clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .contacto__eyebrow {
+    color: var(--texto-sobre-oscuro);
+  }
+
+  .contacto__texto {
+    max-width: 40ch;
+    margin-block-start: var(--space-4);
+  }
+
+  .contacto__intro :global(.contacto__foto) {
+    max-width: 300px;
+    margin-block-start: var(--space-10);
+    background: var(--azul-profundo);
+  }
+
+  .contacto__wa {
+    grid-column: 2;
+    margin-block-start: calc(-1 * var(--space-4));
+  }
+
+  .contacto__wa a {
+    color: var(--blanco);
+    font-weight: 700;
+  }
+
+  .contacto__wa a:hover {
+    color: var(--azul-bruma);
+  }
+
+  /* ---- Formulario ---- */
+  .contacto__panel {
+    padding: clamp(24px, 4vw, 40px);
+    background: var(--blanco);
+    color: var(--carbon);
+    border-radius: var(--radius-lg);
+  }
+
+  .contacto__panel :focus-visible {
+    outline-color: var(--azul-rio);
+  }
+
+  .form {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .form__fila {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .form__honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .campo {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .campo__etiqueta {
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+
+  .campo__req {
+    color: var(--azul-rio);
+  }
+
+  .campo__control {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    background: var(--blanco);
+    border: 1px solid var(--borde-input);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    line-height: 1.4;
+    transition:
+      border-color var(--dur-estado) ease,
+      box-shadow var(--dur-estado) ease;
+  }
+
+  .campo__control::placeholder {
+    color: #77737b;
+  }
+
+  .campo__control:hover {
+    border-color: #a9afc2;
+  }
+
+  .campo__control:focus {
+    outline: none;
+    border-color: var(--azul-rio);
+    box-shadow: 0 0 0 3px rgb(40 56 144 / 0.25);
+  }
+
+  .campo__control[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .campo__control[aria-invalid='true']:focus {
+    box-shadow: 0 0 0 3px rgb(179 38 30 / 0.2);
+  }
+
+  textarea.campo__control {
+    resize: vertical;
+    min-height: 112px;
+  }
+
+  .campo__select {
+    position: relative;
+  }
+
+  .campo__select select {
+    appearance: none;
+    padding-inline-end: 44px;
+    cursor: pointer;
+  }
+
+  .campo__select select:invalid,
+  .campo__select select:has(option[value='']:checked) {
+    color: #77737b;
+  }
+
+  .campo__select :global(svg) {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--piedra);
+    pointer-events: none;
+  }
+
+  .campo__ayuda {
+    font-size: var(--fs-small);
+    color: var(--piedra);
+    margin-block-start: calc(-1 * var(--space-1));
+  }
+
+  .campo__error {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--error);
+  }
+
+  .campo__error:empty {
+    display: none;
+  }
+
+  .campo--casilla {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--space-3);
+  }
+
+  .campo--casilla label {
+    padding-top: 1px;
+  }
+
+  .campo--casilla .campo__error {
+    grid-column: 2;
+  }
+
+  .casilla {
+    width: 22px;
+    height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--azul-rio);
+    cursor: pointer;
+  }
+
+  .form__nota {
+    color: var(--piedra);
+    margin-block-start: calc(-1 * var(--space-2));
+  }
+
+  .form__enviar {
+    justify-self: start;
+    min-width: 200px;
+  }
+
+  .form__estado {
+    font-weight: 500;
+  }
+
+  .form__estado:empty {
+    display: none;
+  }
+
+  .form__estado.es-error {
+    color: var(--error);
+  }
+
+  @media (max-width: 899px) {
+    .contacto {
+      grid-template-columns: 1fr;
+    }
+
+    .contacto__intro :global(.contacto__foto) {
+      display: none;
+    }
+
+    .contacto__wa {
+      grid-column: 1;
+      margin-block-start: 0;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .form__fila {
+      grid-template-columns: 1fr;
+    }
+
+    .form__enviar {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  import { registrarEvento } from '../scripts/eventos';
+
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]');
+
+  if (form) {
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    const enviar = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+    const campos = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-error]'),
+    );
+    const tocados = new Set<string>();
+
+    const soloDigitos = (v: string) => v.replace(/\D/g, '');
+    const telefonoValido = (v: string) => {
+      const d = soloDigitos(v);
+      return d.length === 10 || (d.length === 12 && d.startsWith('52'));
+    };
+
+    const esValido = (c: HTMLInputElement | HTMLSelectElement): boolean => {
+      if (c instanceof HTMLInputElement && c.type === 'checkbox') return c.checked;
+      const valor = c.value.trim();
+      if (c.hasAttribute('data-telefono')) return telefonoValido(valor);
+      return valor.length > 0;
+    };
+
+    const mostrar = (c: HTMLInputElement | HTMLSelectElement, valido: boolean) => {
+      const error = form.querySelector<HTMLElement>(`[data-error-de="${c.id}"]`);
+      c.setAttribute('aria-invalid', String(!valido));
+      if (valido) c.removeAttribute('aria-invalid');
+      if (error) error.textContent = valido ? '' : c.dataset.error!;
+    };
+
+    for (const c of campos) {
+      // Valida al salir del campo, solo si ya escribió algo
+      c.addEventListener('blur', () => {
+        const lleno = c instanceof HTMLInputElement && c.type === 'checkbox' ? false : c.value.trim() !== '';
+        if (lleno) {
+          tocados.add(c.id);
+          mostrar(c, esValido(c));
+        }
+      });
+      // Una vez marcado con error, se revisa en cada cambio
+      const revisar = () => {
+        if (tocados.has(c.id) || c.getAttribute('aria-invalid') === 'true') mostrar(c, esValido(c));
+      };
+      c.addEventListener('input', revisar);
+      c.addEventListener('change', revisar);
+    }
+
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      estado.textContent = '';
+      estado.classList.remove('es-error');
+
+      let primero: HTMLElement | null = null;
+      for (const c of campos) {
+        const valido = esValido(c);
+        mostrar(c, valido);
+        tocados.add(c.id);
+        if (!valido && !primero) primero = c;
+      }
+      if (primero) {
+        primero.focus();
+        return;
+      }
+
+      const endpoint = form.dataset.endpoint;
+      const fallar = () => {
+        estado.textContent = form.dataset.conWhatsapp
+          ? 'No pudimos enviar su solicitud. Intente de nuevo en unos minutos o escríbanos por WhatsApp.'
+          : 'No pudimos enviar su solicitud. Intente de nuevo en unos minutos.';
+        estado.classList.add('es-error');
+        enviar.disabled = false;
+        enviar.removeAttribute('aria-disabled');
+      };
+
+      if (!endpoint) {
+        console.warn('Formulario sin destino: configure site.formulario.endpoint en src/site.config.ts');
+        fallar();
+        return;
+      }
+
+      enviar.disabled = true;
+      enviar.setAttribute('aria-disabled', 'true');
+      estado.textContent = 'Enviando…';
+
+      try {
+        const datos = new FormData(form);
+        datos.set('telefono', soloDigitos(String(datos.get('telefono') ?? '')).slice(-10));
+        const respuesta = await fetch(endpoint, {
+          method: 'POST',
+          body: datos,
+          headers: { Accept: 'application/json' },
+        });
+        if (!respuesta.ok) throw new Error(String(respuesta.status));
+        registrarEvento('form_submit', { giro: String(datos.get('giro') ?? '') });
+        const nombre = String(datos.get('nombre') ?? '').trim().split(/\s+/)[0] ?? '';
+        const destino = new URL(form.dataset.gracias!, window.location.origin);
+        if (nombre) destino.searchParams.set('nombre', nombre);
+        window.location.assign(destino.href);
+      } catch {
+        fallar();
+      }
+    });
+  }
+</script>

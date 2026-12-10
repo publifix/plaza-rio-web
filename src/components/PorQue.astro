@@ -1,0 +1,148 @@
+---
+import Icon from './Icon.astro';
+import FotoArco from './FotoArco.astro';
+
+const razones = [
+  {
+    icono: 'route',
+    titulo: 'Paso obligado',
+    texto:
+      'Quienes viven entre Alvarado, Medellín y Boca del Río pasan frente a la plaza para ir al trabajo, a la escuela o al centro.',
+  },
+  {
+    icono: 'users',
+    titulo: 'Clientes que ya vienen',
+    texto:
+      'Los bancos y servicios atraen visitas durante toda la semana. Ese flujo pasa frente a su puerta.',
+  },
+  {
+    icono: 'eye',
+    titulo: 'Se ve desde el boulevard',
+    texto:
+      'Frente amplio sobre un boulevard de 8 carriles con camellón. Su local se ve antes de que el cliente se estacione.',
+  },
+  {
+    icono: 'car',
+    titulo: 'Estacionamiento propio',
+    texto: 'Estacionamiento exclusivo para los clientes de la plaza. Llegar y bajarse es fácil.',
+  },
+  {
+    icono: 'shield',
+    titulo: 'Vigilancia 24 horas',
+    texto:
+      'Personal de seguridad día y noche y circuito cerrado que graba áreas comunes, de servicio y estacionamiento.',
+  },
+  {
+    icono: 'sparkles',
+    titulo: 'Limpieza permanente',
+    texto:
+      'Personal de limpieza en áreas comunes y sanitarios, y recolección de basura inorgánica de los locales.',
+  },
+];
+---
+
+<section id="por-que" class="seccion fondo-arena" aria-labelledby="por-que-titulo">
+  <div class="contenedor porque">
+    <div class="porque__lateral">
+      <header class="encabezado-seccion" data-revelar>
+        <span class="eyebrow">Por qué aquí</span>
+        <h2 id="por-que-titulo" class="h2">Lo que su negocio encuentra en Plaza Rio</h2>
+      </header>
+      <FotoArco
+        foto="06-negocio-local"
+        alt="Comerciante sonriendo detrás del mostrador mientras atiende a una persona"
+        enfoque="33% 50%"
+        class="porque__foto"
+      />
+    </div>
+
+    <ul role="list" class="porque__lista">
+      {
+        razones.map((r, i) => (
+          <li class="porque__item" data-revelar style={`--retraso:${(i % 2) * 60}ms`}>
+            <Icon name={r.icono} size={28} class="porque__icono" />
+            <h3 class="h3 porque__titulo">{r.titulo}</h3>
+            <p class="porque__texto">{r.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .porque {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-14) clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+
+  .porque__lateral {
+    position: sticky;
+    top: calc(var(--alto-nav) + var(--space-10));
+  }
+
+  .porque__lateral :global(.porque__foto) {
+    max-width: 400px;
+  }
+
+  .porque__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-10);
+  }
+
+  .porque__item {
+    padding-block: var(--space-6) var(--space-10);
+    border-top: 1px solid #e4ddd0;
+  }
+
+  .porque__item :global(.porque__icono) {
+    color: var(--azul-rio);
+  }
+
+  .porque__titulo {
+    margin-block: var(--space-4) var(--space-2);
+  }
+
+  .porque__texto {
+    color: var(--piedra);
+  }
+
+  @media (max-width: 899px) {
+    .porque {
+      grid-template-columns: 1fr;
+    }
+
+    .porque__lateral {
+      position: static;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
+      gap: var(--space-6);
+      align-items: end;
+    }
+
+    .porque__lateral .encabezado-seccion {
+      margin-block-end: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .porque__lista {
+      grid-template-columns: 1fr;
+    }
+
+    .porque__lateral {
+      grid-template-columns: 1fr;
+    }
+
+    .porque__lateral :global(.porque__foto) {
+      max-width: 280px;
+    }
+
+    .porque__item {
+      padding-block: var(--space-6);
+    }
+  }
+</style>

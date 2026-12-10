@@ -1,0 +1,33 @@
+---
+/** Contenedor de páginas de servicio (/gracias, /404, /aviso-de-privacidad). */
+interface Props {
+  ancho?: 'estrecho' | 'texto';
+}
+const { ancho = 'estrecho' } = Astro.props;
+---
+
+<main id="contenido" tabindex="-1" class:list={['simple', `simple--${ancho}`]}>
+  <div class="contenedor simple__contenido">
+    <slot />
+  </div>
+</main>
+
+<style>
+  .simple {
+    margin-top: var(--alto-nav);
+    background: var(--arena);
+    padding-block: clamp(64px, 10vw, 128px);
+  }
+
+  .simple--estrecho {
+    min-height: calc(70svh - var(--alto-nav));
+  }
+
+  .simple__contenido {
+    max-width: calc(760px + 2 * var(--gutter));
+  }
+
+  .simple--estrecho .simple__contenido {
+    max-width: calc(640px + 2 * var(--gutter));
+  }
+</style>
