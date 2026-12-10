@@ -107,14 +107,16 @@ export const site = {
   },
 
   medios: {
-    /** Foto de dron del hero (DJI_0292), ruta dentro de public/, p. ej. 'img/dron-0292'. Sin extensión: se esperan -960/-1920/-2560.webp */
-    heroDron: '',
-    /** Clip de video del hero (DJI_0282), ruta dentro de public/, p. ej. 'video/hero.mp4'. */
-    heroVideo: '',
-    /** Foto de dron de la fachada (DJI_0294) para "La plaza". */
-    fachadaDron: '',
-    /** Foto de dron para "Ubicación" (DJI_0292). */
-    ubicacionDron: '',
+    /**
+     * Fotos reales de dron (Drive "Drone Plaza rio" / 101MEDIA), cielo corregido.
+     * Ruta base dentro de public/ sin extensión. El sitio no usa video.
+     */
+    /** Portada: DJI_0292. Variantes -960/-1600/-2560.webp */
+    heroDron: 'img/dron-0292',
+    /** La plaza: DJI_0299, fachada con arcos y cúpula. Variantes -960/-1600.webp */
+    fachadaDron: 'img/dron-0299',
+    /** Ubicación: DJI_0289, la plaza sobre el boulevard con Boca del Río y el mar. Variantes -960/-1600.webp */
+    ubicacionDron: 'img/dron-0289',
     /** Imagen Open Graph 1200×630 (dron real + logo negativo), ruta dentro de public/. */
     ogImage: '',
   },
