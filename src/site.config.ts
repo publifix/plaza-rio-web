@@ -18,9 +18,9 @@ export const site = {
 
   contacto: {
     /** WhatsApp de arrendamiento, 10 dígitos, p. ej. '2291234567' (BLOQUEA). */
-    whatsapp: '',
-    /** Teléfono de arrendamiento, 10 dígitos (BLOQUEA). */
-    telefono: '',
+    whatsapp: '2291509970',
+    /** Teléfonos de oficina, 10 dígitos cada uno (BLOQUEA si no hay ninguno). */
+    telefonos: ['2291307456', '2291307780'] as string[],
     /** Correo de arrendamiento (BLOQUEA). */
     correo: '',
     /** Horario de atención, texto libre, p. ej. 'lunes a viernes de 9:00 a 18:00 h'. */
@@ -135,7 +135,7 @@ export type Site = typeof site;
 export function bloqueosDePublicacion(): string[] {
   const faltan: string[] = [];
   if (!site.contacto.whatsapp) faltan.push('WhatsApp de arrendamiento');
-  if (!site.contacto.telefono) faltan.push('Teléfono de arrendamiento');
+  if (site.contacto.telefonos.length === 0) faltan.push('Teléfono de oficina');
   if (!site.contacto.correo) faltan.push('Correo de arrendamiento');
   if (!site.dominio) faltan.push('Dominio definitivo');
   if (!site.legal.razonSocial) faltan.push('Razón social (aviso de privacidad)');

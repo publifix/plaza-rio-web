@@ -1,11 +1,12 @@
 ---
 import { site } from '../site.config';
-import { direccionCompleta, formatoTelefono, telefonoHref, url } from '../lib/utils';
+import Icon from './Icon.astro';
+import { direccionCompleta, formatoTelefono, telefonoHref, url, whatsappHref } from '../lib/utils';
 
-const tel = telefonoHref();
-const { correo, horarioAtencion } = site.contacto;
+const wa = whatsappHref();
+const { correo, horarioAtencion, telefonos } = site.contacto;
 const contacto = [
-  tel ? { texto: `Tel. ${formatoTelefono(site.contacto.telefono)}`, href: tel, evento: 'phone_click' } : null,
+  ...telefonos.map((t) => ({ texto: `Oficina ${formatoTelefono(t)}`, href: telefonoHref(t), evento: 'phone_click' })),
   correo ? { texto: correo, href: `mailto:${correo}`, evento: '' } : null,
   horarioAtencion ? { texto: `Atención: ${horarioAtencion}`, href: '', evento: '' } : null,
 ].filter((x): x is { texto: string; href: string; evento: string } => x !== null);
@@ -23,6 +24,21 @@ const anio = new Date().getFullYear();
 
     <div class="pie__datos">
       <address class="pie__direccion">{direccionCompleta}</address>
+      {
+        wa && (
+          <a
+            class="btn btn--inverso pie__wa"
+            href={wa}
+            target="_blank"
+            rel="noopener"
+            data-evento="whatsapp_click"
+            data-ubicacion="footer"
+          >
+            <Icon name="message-circle" size={20} />
+            WhatsApp {formatoTelefono(site.contacto.whatsapp)}
+          </a>
+        )
+      }
       {
         contacto.length > 0 && (
           <ul role="list" class="pie__contacto">
@@ -90,6 +106,14 @@ const anio = new Date().getFullYear();
     font-style: normal;
     color: var(--blanco);
     max-width: 34ch;
+  }
+
+  .pie__wa {
+    margin-block: var(--space-2) var(--space-4);
+  }
+
+  .pie a.pie__wa:hover {
+    color: var(--azul-profundo);
   }
 
   .pie__contacto {

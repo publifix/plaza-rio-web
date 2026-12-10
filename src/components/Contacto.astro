@@ -2,9 +2,10 @@
 import FotoArco from './FotoArco.astro';
 import Icon from './Icon.astro';
 import { site } from '../site.config';
-import { formatoTelefono, url, whatsappHref } from '../lib/utils';
+import { formatoTelefono, telefonoHref, url, whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
+const { telefonos } = site.contacto;
 const endpoint = site.formulario.endpoint;
 
 const giros = [
@@ -175,20 +176,41 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
     </div>
 
     {
-      wa && (
-        <p class="contacto__wa">
-          ¿Prefiere WhatsApp? Escríbanos al{' '}
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener"
-            data-evento="whatsapp_click"
-            data-ubicacion="contacto"
-          >
-            {formatoTelefono(site.contacto.whatsapp)}
-          </a>
-          .
-        </p>
+      (wa || telefonos.length > 0) && (
+        <div class="contacto__wa">
+          {wa && (
+            <>
+              <p>¿Prefiere WhatsApp?</p>
+              <a
+                class="btn btn--inverso"
+                href={wa}
+                target="_blank"
+                rel="noopener"
+                data-evento="whatsapp_click"
+                data-ubicacion="contacto"
+              >
+                <Icon name="message-circle" size={20} />
+                Escribir por WhatsApp · {formatoTelefono(site.contacto.whatsapp)}
+              </a>
+            </>
+          )}
+          {telefonos.length > 0 && (
+            <p class="contacto__tels">
+              <Icon name="phone" size={18} />
+              <span>
+                Oficina:{' '}
+                {telefonos.map((t, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={telefonoHref(t)} data-evento="phone_click" data-ubicacion="contacto">
+                      {formatoTelefono(t)}
+                    </a>
+                  </>
+                ))}
+              </span>
+            </p>
+          )}
+        </div>
       )
     }
   </div>
@@ -219,15 +241,29 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
 
   .contacto__wa {
     grid-column: 2;
-    margin-block-start: calc(-1 * var(--space-4));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
   }
 
-  .contacto__wa a {
+  .contacto__wa p {
+    margin: 0;
+  }
+
+  .contacto__tels {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .contacto__tels a {
     color: var(--blanco);
     font-weight: 700;
+    white-space: nowrap;
   }
 
-  .contacto__wa a:hover {
+  .contacto__tels a:hover {
     color: var(--azul-bruma);
   }
 

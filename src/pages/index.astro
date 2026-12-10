@@ -14,7 +14,7 @@ import Contacto from '../components/Contacto.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFlotante from '../components/WhatsAppFlotante.astro';
 import { site } from '../site.config';
-import { url } from '../lib/utils';
+import { digitos, url } from '../lib/utils';
 import { preguntasFrecuentes } from '../lib/preguntas';
 
 const inicio = new URL(url('/'), Astro.site).href;
@@ -39,7 +39,7 @@ const centro: Record<string, unknown> = {
   geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng },
 };
 if (imagen) centro.image = imagen;
-if (site.contacto.telefono) centro.telephone = `+52${site.contacto.telefono.replace(/\D/g, '').slice(-10)}`;
+if (site.contacto.telefonos[0]) centro.telephone = `+52${digitos(site.contacto.telefonos[0]).slice(-10)}`;
 if (site.plaza.horarioSchema.length) centro.openingHours = site.plaza.horarioSchema;
 
 const faq = {
