@@ -1,0 +1,45 @@
+---
+/**
+ * Foto de apoyo en arco (SITIO.md, firma 1): parte superior en medio punto,
+ * radio 20 px abajo. Usa las variantes WebP 960/1920 de public/img.
+ */
+import { url } from '../lib/utils';
+
+interface Props {
+  /** Nombre base dentro de public/img, p. ej. '01-emprendedora-cafe' */
+  foto: string;
+  alt: string;
+  /** Atributo sizes del <img> */
+  sizes?: string;
+  /** object-position para conservar al sujeto dentro del arco */
+  enfoque?: string;
+  /** Relación de aspecto del arco */
+  aspecto?: string;
+  class?: string;
+  prioridad?: boolean;
+}
+
+const {
+  foto,
+  alt,
+  sizes = '(min-width: 900px) 460px, 90vw',
+  enfoque = '50% 50%',
+  aspecto = '4 / 5',
+  class: className,
+  prioridad = false,
+} = Astro.props;
+---
+
+<figure class:list={['arco', className]} style={`aspect-ratio:${aspecto}`}>
+  <img
+    src={url(`img/${foto}-960.webp`)}
+    srcset={`${url(`img/${foto}-960.webp`)} 960w, ${url(`img/${foto}-1920.webp`)} 1920w`}
+    sizes={sizes}
+    width="960"
+    height="540"
+    alt={alt}
+    loading={prioridad ? 'eager' : 'lazy'}
+    decoding="async"
+    style={`object-position:${enfoque}`}
+  />
+</figure>

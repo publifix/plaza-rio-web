@@ -1,0 +1,49 @@
+---
+/**
+ * Foto real de dron. Mientras no exista (site.config → medios), se muestra un
+ * placeholder gris neutro, sin texto ni foto de stock (SITIO.md, Arquitectura).
+ * `src` es la ruta base dentro de public/ sin sufijo; se esperan -960/-1920/-2560.webp.
+ */
+import { url } from '../lib/utils';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  prioridad?: boolean;
+}
+
+const { src, alt, sizes = '100vw', class: className, prioridad = false } = Astro.props;
+---
+
+{
+  src ? (
+    <img
+      class:list={['media-dron', className]}
+      src={url(`${src}-1920.webp`)}
+      srcset={`${url(`${src}-960.webp`)} 960w, ${url(`${src}-1920.webp`)} 1920w, ${url(`${src}-2560.webp`)} 2560w`}
+      sizes={sizes}
+      width="1920"
+      height="1080"
+      alt={alt}
+      loading={prioridad ? 'eager' : 'lazy'}
+      fetchpriority={prioridad ? 'high' : undefined}
+      decoding="async"
+    />
+  ) : (
+    <div class:list={['media-dron', 'media-dron--pendiente', className]} aria-hidden="true" />
+  )
+}
+
+<style>
+  .media-dron {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .media-dron--pendiente {
+    background: var(--placeholder-dron);
+  }
+</style>

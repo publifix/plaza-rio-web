@@ -1,0 +1,81 @@
+---
+import MediaDron from './MediaDron.astro';
+import { site } from '../site.config';
+import { cifra } from '../lib/utils';
+
+const { terrenoM2 } = site.plaza;
+---
+
+<section id="la-plaza" class="seccion fondo-blanco" aria-labelledby="la-plaza-titulo">
+  <div class="contenedor plaza">
+    <div class="plaza__texto" data-revelar>
+      <span class="eyebrow">La plaza</span>
+      <h2 id="la-plaza-titulo" class="h2">El centro comercial y financiero de Boca del Río</h2>
+      <div class="prosa plaza__prosa">
+        <p>
+          Plaza Rio abrió en 2008 como un centro comercial exprés: se llega, se resuelve y se sigue
+          con el día. Hoy reúne sucursales bancarias, farmacia, paquetería, panadería, tecnología y
+          servicios en un mismo lugar, con estacionamiento propio y entrada directa desde el
+          boulevard.
+        </p>
+        <p>
+          Por eso la gente de la zona la tiene ubicada como el lugar donde se hacen los pendientes.
+          Ese hábito es lo que un negocio nuevo aprovecha desde el primer día.
+        </p>
+      </div>
+      {
+        terrenoM2 && (
+          <p class="plaza__dato">
+            Terreno de <strong>{cifra(terrenoM2)} m²</strong>
+          </p>
+        )
+      }
+    </div>
+
+    <div class="plaza__foto" data-revelar style="--retraso:80ms">
+      <MediaDron
+        src={site.medios.fachadaDron}
+        alt="Vista aérea de la fachada de Plaza Rio sobre el Blvd. Miguel Alemán, Boca del Río"
+        sizes="(min-width: 900px) 600px, 100vw"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .plaza {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-14);
+    align-items: center;
+  }
+
+  .plaza__prosa {
+    margin-block-start: var(--space-6);
+  }
+
+  .plaza__dato {
+    margin-block-start: var(--space-6);
+    color: var(--piedra);
+  }
+
+  .plaza__dato strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--azul-rio);
+  }
+
+  .plaza__foto {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  @media (max-width: 899px) {
+    .plaza {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+  }
+</style>

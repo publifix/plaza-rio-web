@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import PaginaSimple from '../components/PaginaSimple.astro';
+import Icon from '../components/Icon.astro';
+import { url, whatsappHref } from '../lib/utils';
+
+const wa = whatsappHref();
+---
+
+<Base title="Solicitud recibida | Plaza Rio" noindex>
+  <Nav enInicio={false} />
+  <PaginaSimple>
+    <h1 class="h1">Gracias<span data-nombre></span>.</h1>
+    <p class="lead servicio__texto">
+      Recibimos su solicitud y le contactaremos pronto.{wa && ' Mientras tanto, puede escribirnos por WhatsApp.'}
+    </p>
+    <div class="acciones servicio__acciones">
+      <a class="btn" href={url('/')}>Volver al inicio</a>
+      {
+        wa && (
+          <a class="btn btn--secundario" href={wa} target="_blank" rel="noopener" data-evento="whatsapp_click" data-ubicacion="gracias">
+            <Icon name="message-circle" />
+            Escribir por WhatsApp
+          </a>
+        )
+      }
+    </div>
+  </PaginaSimple>
+  <Footer />
+</Base>
+
+<style>
+  .servicio__texto {
+    margin-block-start: var(--space-6);
+  }
+
+  .servicio__acciones {
+    margin-block-start: var(--space-10);
+  }
+</style>
+
+<script>
+  // "Gracias, [Nombre]." — el nombre llega por ?nombre= y se inserta como texto.
+  const nombre = new URLSearchParams(window.location.search).get('nombre')?.trim().slice(0, 40);
+  const destino = document.querySelector<HTMLElement>('[data-nombre]');
+  if (nombre && destino) destino.textContent = `, ${nombre}`;
+</script>

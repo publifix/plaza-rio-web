@@ -1,0 +1,111 @@
+---
+/**
+ * Aviso de privacidad integral — PLANTILLA basada en la LFPDPPP.
+ * Debe revisarla el abogado del cliente antes de publicar (SITIO.md).
+ * Razón social, domicilio y correo vienen de site.config; si faltan, la frase se omite.
+ */
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import PaginaSimple from '../components/PaginaSimple.astro';
+import { site } from '../site.config';
+
+const { razonSocial, domicilio, correoArco } = site.legal;
+const correo = correoArco || site.contacto.correo;
+const responsable = razonSocial ? `${razonSocial} (en adelante, “Plaza Rio”)` : 'Plaza Rio';
+---
+
+<Base
+  title="Aviso de privacidad | Plaza Rio"
+  description="Conozca cómo Plaza Rio protege los datos personales que nos comparte."
+>
+  <Nav enInicio={false} />
+  <PaginaSimple ancho="texto">
+    <h1 class="h1">Aviso de privacidad</h1>
+
+    <div class="aviso prosa">
+      <p class="lead">
+        {responsable}{domicilio && `, con domicilio en ${domicilio},`} es responsable del tratamiento
+        de los datos personales que usted nos proporciona, conforme a la Ley Federal de Protección de
+        Datos Personales en Posesión de los Particulares.
+      </p>
+
+      <h2 class="h3">Datos que recabamos</h2>
+      <p>
+        A través del formulario de contacto y de WhatsApp recabamos: nombre, teléfono o WhatsApp,
+        correo electrónico, giro del negocio, tamaño aproximado de local que busca y el mensaje que
+        decida compartirnos. No recabamos datos personales sensibles.
+      </p>
+
+      <h2 class="h3">Para qué los usamos</h2>
+      <p>Usamos sus datos para estas finalidades, necesarias para atender su solicitud:</p>
+      <ul>
+        <li>Responder su solicitud de información sobre locales en renta.</li>
+        <li>Agendar y dar seguimiento a su visita a la plaza.</li>
+        <li>Enviarle la propuesta, condiciones y requisitos de arrendamiento.</li>
+      </ul>
+      <p>
+        No usamos sus datos para fines publicitarios ni los vendemos. Si en el futuro quisiéramos
+        usarlos para otra finalidad, le pediremos su consentimiento.
+      </p>
+
+      <h2 class="h3">Con quién los compartimos</h2>
+      <p>
+        No compartimos sus datos con terceros, salvo con los proveedores que nos ayudan a recibir los
+        mensajes del formulario y a operar este sitio, quienes los tratan por cuenta nuestra, y en los
+        casos que la ley lo permita o lo exija.
+      </p>
+
+      <h2 class="h3">Sus derechos ARCO</h2>
+      <p>
+        Usted puede acceder a sus datos, rectificarlos, cancelarlos u oponerse a su uso (derechos
+        ARCO), así como revocar su consentimiento.
+        {
+          correo ? (
+            <>
+              Para hacerlo, envíe su solicitud a <a href={`mailto:${correo}`}>{correo}</a> con su
+              nombre, el derecho que desea ejercer y un medio para responderle.
+            </>
+          ) : (
+            'Para hacerlo, envíe su solicitud por los medios de contacto de este sitio con su nombre, el derecho que desea ejercer y un medio para responderle.'
+          )
+        }
+        Le responderemos en los plazos que establece la ley.
+      </p>
+
+      <h2 class="h3">Cookies y medición</h2>
+      <p>
+        Este sitio puede usar herramientas de medición para saber cuántas personas lo visitan y qué
+        secciones consultan. Esa información es estadística y no lo identifica personalmente. El mapa
+        de la sección Ubicación lo provee Google, que aplica su propia política de privacidad.
+      </p>
+
+      <h2 class="h3">Cambios a este aviso</h2>
+      <p>
+        Cualquier cambio a este aviso de privacidad se publicará en esta misma página.
+      </p>
+    </div>
+  </PaginaSimple>
+  <Footer />
+</Base>
+
+<style>
+  .aviso {
+    margin-block-start: var(--space-10);
+    max-width: 68ch;
+  }
+
+  .aviso h2 {
+    margin-block-start: var(--space-10);
+  }
+
+  .aviso ul {
+    padding-inline-start: 1.25em;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .aviso li::marker {
+    color: var(--azul-rio);
+  }
+</style>

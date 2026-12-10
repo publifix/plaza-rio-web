@@ -1,0 +1,274 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/utils';
+
+interface Props {
+  /** En la home los enlaces son anclas locales; en otras páginas apuntan a la home. */
+  enInicio?: boolean;
+}
+
+const { enInicio = true } = Astro.props;
+const ancla = (id: string) => (enInicio ? `#${id}` : `${url('/')}#${id}`);
+
+const enlaces = [
+  { id: 'la-plaza', texto: 'La plaza' },
+  { id: 'por-que', texto: 'Por qué aquí' },
+  { id: 'espacios', texto: 'Espacios' },
+  { id: 'ubicacion', texto: 'Ubicación' },
+  { id: 'contacto', texto: 'Contacto' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="contenedor nav__barra">
+    <a class="nav__logo" href={ancla('inicio')}>
+      <img src={url('/logo/plazario-logo-color.svg')} alt="Plaza Rio" width="137" height="40" />
+    </a>
+
+    <nav class="nav__menu" id="menu-principal" aria-label="Principal" data-menu>
+      <ul role="list" class="nav__lista">
+        {
+          enlaces.map((e) => (
+            <li>
+              <a class="nav__enlace" href={ancla(e.id)} data-seccion={e.id}>
+                {e.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn nav__cta-menu" href={ancla('contacto')}>Agendar visita</a>
+    </nav>
+
+    <a class="btn nav__cta" href={ancla('contacto')}>Agendar visita</a>
+
+    <button
+      class="nav__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-toggle
+    >
+      <span class="sr-only" data-toggle-texto>Abrir menú</span>
+      <Icon name="menu" class="nav__icono-abrir" />
+      <Icon name="x" class="nav__icono-cerrar" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-nav);
+    background: var(--blanco);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-estado) ease;
+  }
+
+  .nav.con-borde {
+    border-bottom-color: var(--borde-tarjeta);
+  }
+
+  .nav__barra {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: var(--alto-nav);
+  }
+
+  .nav__logo {
+    display: block;
+    flex: none;
+    padding-block: var(--space-2);
+    margin-inline-end: auto;
+  }
+
+  .nav__logo img {
+    width: 137px;
+    height: auto;
+  }
+
+  .nav__lista {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .nav__enlace {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    color: var(--carbon);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+
+  .nav__enlace::after {
+    content: '';
+    position: absolute;
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: 8px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--azul-rio);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .nav__enlace:hover,
+  .nav__enlace.activo {
+    color: var(--azul-rio);
+  }
+
+  .nav__enlace:hover::after,
+  .nav__enlace.activo::after {
+    transform: scaleX(1);
+  }
+
+  .nav__cta-menu,
+  .nav__toggle {
+    display: none;
+  }
+
+  /* ---- Móvil ---- */
+  @media (max-width: 899px) {
+    .nav__barra {
+      gap: var(--space-3);
+    }
+
+    .nav__logo img {
+      width: 123px;
+    }
+
+    .nav__toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-inline-end: -8px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--carbon);
+    }
+
+    .nav__toggle :global(svg) {
+      grid-area: 1 / 1;
+    }
+
+    .nav__toggle :global(.nav__icono-cerrar),
+    .nav.abierto .nav__toggle :global(.nav__icono-abrir) {
+      display: none;
+    }
+
+    .nav.abierto .nav__toggle :global(.nav__icono-cerrar) {
+      display: block;
+    }
+
+    .nav__menu {
+      position: fixed;
+      inset: var(--alto-nav) 0 auto;
+      display: none;
+      padding: var(--space-4) var(--gutter) var(--space-6);
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde-tarjeta);
+      max-height: calc(100dvh - var(--alto-nav));
+      overflow-y: auto;
+    }
+
+    .nav.abierto .nav__menu {
+      display: block;
+    }
+
+    .nav__lista {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav__enlace {
+      display: flex;
+      min-height: 52px;
+      padding-inline: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--azul-bruma);
+    }
+
+    .nav__enlace::after {
+      display: none;
+    }
+
+    .nav__cta-menu {
+      display: flex;
+      width: 100%;
+      margin-block-start: var(--space-6);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .nav__cta {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = nav?.querySelector<HTMLButtonElement>('[data-toggle]');
+  const texto = nav?.querySelector<HTMLElement>('[data-toggle-texto]');
+  const menu = nav?.querySelector<HTMLElement>('[data-menu]');
+
+  if (nav && toggle && texto && menu) {
+    const fijar = (abierto: boolean) => {
+      nav.classList.toggle('abierto', abierto);
+      toggle.setAttribute('aria-expanded', String(abierto));
+      texto.textContent = abierto ? 'Cerrar menú' : 'Abrir menú';
+    };
+
+    toggle.addEventListener('click', () => fijar(!nav.classList.contains('abierto')));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) fijar(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('abierto')) {
+        fijar(false);
+        toggle.focus();
+      }
+    });
+
+    // Borde inferior al desplazarse
+    const borde = () => nav.classList.toggle('con-borde', window.scrollY > 8);
+    borde();
+    window.addEventListener('scroll', borde, { passive: true });
+
+    // Sección activa
+    const enlaces = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-seccion]'));
+    const secciones = enlaces
+      .map((a) => document.getElementById(a.dataset.seccion!))
+      .filter((s): s is HTMLElement => Boolean(s));
+
+    if (secciones.length && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entradas) => {
+          for (const entrada of entradas) {
+            if (!entrada.isIntersecting) continue;
+            for (const a of enlaces) {
+              const activo = a.dataset.seccion === entrada.target.id;
+              a.classList.toggle('activo', activo);
+              if (activo) a.setAttribute('aria-current', 'location');
+              else a.removeAttribute('aria-current');
+            }
+          }
+        },
+        { rootMargin: '-45% 0px -50% 0px' },
+      );
+      secciones.forEach((s) => obs.observe(s));
+    }
+  }
+</script>

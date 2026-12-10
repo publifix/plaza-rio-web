@@ -1,0 +1,144 @@
+---
+import MediaDron from './MediaDron.astro';
+import Icon from './Icon.astro';
+import { site } from '../site.config';
+import { url, whatsappHref } from '../lib/utils';
+
+const wa = whatsappHref();
+const { heroDron, heroVideo } = site.medios;
+const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
+---
+
+<section id="inicio" class="hero sobre-oscuro" aria-labelledby="hero-titulo">
+  <div class="hero__media">
+    <MediaDron
+      src={heroDron}
+      alt="Vista aérea de Plaza Rio sobre el Blvd. Miguel Alemán, Boca del Río"
+      prioridad
+    />
+    {
+      heroVideo && (
+        <video
+          class="hero__video"
+          src={url(heroVideo)}
+          poster={poster}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          data-hero-video
+        />
+      )
+    }
+  </div>
+  <div class="hero__velo" aria-hidden="true"></div>
+
+  <div class="contenedor hero__contenido">
+    <p class="eyebrow hero__eyebrow">Locales en renta · Boca del Río</p>
+    <h1 id="hero-titulo" class="display hero__titulo">Abra su negocio donde Boca del Río ya pasa</h1>
+    <p class="lead hero__texto">
+      Plaza Rio está sobre el Blvd. Miguel Alemán, el camino diario entre Alvarado, Medellín y Boca
+      del Río. Bancos, servicios y comercios ya atraen clientes todos los días. Solo falta su negocio.
+    </p>
+    <div class="acciones hero__acciones">
+      <a class="btn" href="#espacios">Ver espacios disponibles</a>
+      {
+        wa && (
+          <a
+            class="btn btn--inverso"
+            href={wa}
+            target="_blank"
+            rel="noopener"
+            data-evento="whatsapp_click"
+            data-ubicacion="hero"
+          >
+            <Icon name="message-circle" />
+            Escribir por WhatsApp
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(calc(100svh - var(--alto-nav)), 820px);
+    margin-top: var(--alto-nav);
+    color: var(--blanco);
+    overflow: hidden;
+  }
+
+  .hero__media,
+  .hero__velo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Overlay azul-profundo al 45 % bajo el texto (SITIO.md) */
+  .hero__velo {
+    z-index: -1;
+    background: rgb(26 36 99 / 0.45);
+  }
+
+  .hero__contenido {
+    padding-block: clamp(96px, 14vh, 160px) clamp(48px, 9vh, 96px);
+  }
+
+  .hero__eyebrow {
+    color: var(--texto-sobre-oscuro);
+  }
+
+  .hero__titulo {
+    max-width: 19ch;
+  }
+
+  .hero__texto {
+    max-width: 52ch;
+    margin-block-start: var(--space-6);
+  }
+
+  .hero__acciones {
+    margin-block-start: var(--space-10);
+  }
+
+  @media (max-width: 479px) {
+    .hero__acciones .btn {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__video {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Pausa el video fuera de pantalla; sin video con movimiento reducido.
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (video) {
+    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !reducido.matches) video.play().catch(() => {});
+      else video.pause();
+    });
+    obs.observe(video);
+  }
+</script>

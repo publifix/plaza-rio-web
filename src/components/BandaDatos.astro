@@ -1,0 +1,104 @@
+---
+import Ola from './Ola.astro';
+import { site } from '../site.config';
+import { cifra } from '../lib/utils';
+
+const { numeroLocales, visitantesMes } = site.plaza;
+
+const datos = [
+  { dato: 'Desde 2008', texto: 'En operación en Boca del Río' },
+  numeroLocales
+    ? { dato: `${cifra(numeroLocales)} locales`, texto: '' }
+    : { dato: '8 carriles', texto: 'Frente amplio al Blvd. Miguel Alemán' },
+  { dato: '24 horas', texto: 'Vigilancia y circuito cerrado' },
+  visitantesMes
+    ? { dato: `${cifra(visitantesMes)}`, texto: 'Visitantes al mes' }
+    : { dato: 'Estacionamiento', texto: 'Exclusivo para clientes' },
+];
+---
+
+<section class="banda fondo-profundo sobre-oscuro" aria-label="Plaza Rio en datos">
+  <div class="contenedor">
+    <Ola class="banda__ola" ancho={200} />
+    <dl class="banda__lista">
+      {
+        datos.map((d, i) => (
+          <div class="banda__item" data-revelar style={`--retraso:${i * 50}ms`}>
+            <dt class="banda__dato">{d.dato}</dt>
+            {d.texto && <dd class="banda__texto">{d.texto}</dd>}
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .banda {
+    padding-block: var(--space-10) var(--space-14);
+  }
+
+  .banda__ola {
+    margin-block-end: var(--space-10);
+  }
+
+  .banda__lista {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .banda__item {
+    padding-inline: var(--space-6);
+    border-inline-start: 1px solid rgb(125 141 219 / 0.45);
+  }
+
+  .banda__item:first-child {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .banda__dato {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    line-height: 1.1;
+    color: var(--blanco);
+  }
+
+  .banda__texto {
+    margin-block-start: var(--space-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--texto-sobre-oscuro);
+  }
+
+  @media (max-width: 899px) {
+    .banda__lista {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-10);
+    }
+
+    .banda__item:nth-child(odd) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .banda__lista {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+
+    .banda__item {
+      padding: var(--space-4) 0;
+      border-inline-start: 0;
+      border-top: 1px solid rgb(125 141 219 / 0.35);
+    }
+
+    .banda__item:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import Ola from './Ola.astro';
+import { site } from '../site.config';
+import { direccionCompleta, formatoTelefono, telefonoHref, url } from '../lib/utils';
+
+const tel = telefonoHref();
+const { correo, horarioAtencion } = site.contacto;
+const contacto = [
+  tel ? { texto: `Tel. ${formatoTelefono(site.contacto.telefono)}`, href: tel, evento: 'phone_click' } : null,
+  correo ? { texto: correo, href: `mailto:${correo}`, evento: '' } : null,
+  horarioAtencion ? { texto: `Atención: ${horarioAtencion}`, href: '', evento: '' } : null,
+].filter((x): x is { texto: string; href: string; evento: string } => x !== null);
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie fondo-profundo sobre-oscuro">
+  <div class="contenedor pie__grid">
+    <div class="pie__marca">
+      <a href={url('/')} class="pie__logo">
+        <img src={url('/logo/plazario-logo-negativo.svg')} alt="Plaza Rio" width="171" height="50" loading="lazy" />
+      </a>
+      <p class="pie__lema">{site.nombre} · {site.descripcionCorta}</p>
+      <Ola class="pie__ola" ancho={160} />
+    </div>
+
+    <div class="pie__datos">
+      <address class="pie__direccion">{direccionCompleta}</address>
+      {
+        contacto.length > 0 && (
+          <ul role="list" class="pie__contacto">
+            {contacto.map((c) => (
+              <li>
+                {c.href ? (
+                  <a href={c.href} data-evento={c.evento || undefined} data-ubicacion="footer">
+                    {c.texto}
+                  </a>
+                ) : (
+                  c.texto
+                )}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p><a href={url('/aviso-de-privacidad/')}>Aviso de privacidad</a></p>
+    </div>
+  </div>
+
+  <div class="contenedor pie__legal">
+    <p class="small">
+      © {anio} Plaza Rio. Las marcas mencionadas pertenecen a sus respectivos dueños.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    padding-block: var(--space-14) var(--space-10);
+    color: var(--texto-sobre-oscuro);
+  }
+
+  .pie__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .pie__logo {
+    display: inline-block;
+  }
+
+  .pie__logo img {
+    width: 171px;
+  }
+
+  .pie__lema {
+    margin-block-start: var(--space-4);
+    color: var(--blanco);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.125rem;
+  }
+
+  .pie__ola {
+    margin-block-start: var(--space-6);
+  }
+
+  .pie__datos {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .pie__direccion {
+    font-style: normal;
+    color: var(--blanco);
+    max-width: 34ch;
+  }
+
+  .pie__contacto {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .pie a {
+    color: var(--blanco);
+  }
+
+  .pie a:hover {
+    color: var(--azul-bruma);
+  }
+
+  .pie__legal {
+    margin-block-start: var(--space-14);
+    padding-block-start: var(--space-6);
+    border-top: 1px solid rgb(125 141 219 / 0.35);
+  }
+
+  @media (max-width: 719px) {
+    .pie__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Espacio para el botón flotante de WhatsApp en móvil */
+  @media (max-width: 899px) {
+    .pie {
+      padding-block-end: calc(var(--space-10) + 72px);
+    }
+  }
+</style>
