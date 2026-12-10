@@ -1,5 +1,4 @@
 ---
-import Ola from './Ola.astro';
 import { site } from '../site.config';
 import { cifra } from '../lib/utils';
 
@@ -19,7 +18,6 @@ const datos = [
 
 <section class="banda fondo-profundo sobre-oscuro" aria-label="Plaza Rio en datos">
   <div class="contenedor">
-    <Ola class="banda__ola" ancho={200} />
     <dl class="banda__lista">
       {
         datos.map((d, i) => (
@@ -35,11 +33,7 @@ const datos = [
 
 <style>
   .banda {
-    padding-block: var(--space-10) var(--space-14);
-  }
-
-  .banda__ola {
-    margin-block-end: var(--space-10);
+    padding-block: var(--space-14);
   }
 
   .banda__lista {
