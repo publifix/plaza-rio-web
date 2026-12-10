@@ -1,0 +1,388 @@
+/* Plaza Rio · brochure 16:9 (1920 × 1080). Tokens de marca/tokens.css. */
+@page { size: 1920px 1080px; margin: 0; }
+
+:root {
+  --azul-rio: #283890;
+  --azul-profundo: #1A2463;
+  --azul-brisa: #7D8DDB;
+  --azul-bruma: #E8ECF8;
+  --carbon: #231F20;
+  --piedra: #625E66;
+  --arena: #F6F2EA;
+  --blanco: #FFFFFF;
+  --sol: #F2A93B;
+  --sobre-oscuro: #AEB9EE;
+  --font-display: "Josefin Sans", "Century Gothic", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --margen: 120px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--blanco); }
+body { font-family: var(--font-sans); color: var(--carbon); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+.lamina {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.lamina:last-child { page-break-after: auto; break-after: auto; }
+
+.fondo-blanco { background: var(--blanco); }
+.fondo-arena { background: var(--arena); }
+.fondo-bruma { background: var(--azul-bruma); }
+.fondo-rio { background: var(--azul-rio); color: var(--blanco); }
+
+/* ---------- tipografía ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--azul-rio);
+  margin-bottom: 24px;
+}
+.eyebrow--claro { color: var(--blanco); }
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 104px;
+  line-height: 1.02;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1.1;
+  color: var(--carbon);
+  text-wrap: balance;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--carbon);
+}
+.lead { font-size: 30px; line-height: 1.5; color: var(--carbon); }
+.lead--claro { color: var(--blanco); }
+.cuerpo { font-size: 24px; line-height: 1.55; color: var(--piedra); }
+.cuerpo strong { color: var(--carbon); font-weight: 700; }
+.nota { font-size: 18px; color: var(--piedra); }
+
+.icono { color: var(--azul-rio); flex: none; }
+
+/* foto de apoyo en arco (firma 1) */
+.arco {
+  object-fit: cover;
+  border-radius: 9999px 9999px 20px 20px;
+}
+
+/* pie de lámina */
+.pie {
+  position: absolute;
+  left: var(--margen);
+  right: var(--margen);
+  bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  letter-spacing: .04em;
+  color: var(--piedra);
+}
+.pie--oscuro { color: var(--sobre-oscuro); }
+
+/* botones */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 40px;
+  border-radius: 8px;
+  background: var(--azul-rio);
+  color: var(--blanco);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+}
+.boton--sol { background: var(--sol); color: var(--carbon); }
+.boton--sol .icono { color: var(--carbon); }
+
+/* ---------- 1 · portada ---------- */
+.sangre { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.velo { position: absolute; inset: 0; background: rgba(26, 36, 99, .5); }
+.portada__contenido {
+  position: absolute;
+  inset: 80px var(--margen) 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--blanco);
+}
+.portada__logo .logo { width: 320px; height: auto; }
+.portada .display { margin-bottom: 40px; }
+.portada .lead { max-width: 1000px; }
+.portada__tipo {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--blanco);
+}
+
+/* ---------- 2 · la plaza ---------- */
+.plaza__texto {
+  position: absolute;
+  left: var(--margen);
+  top: 96px;
+  width: 760px;
+}
+.plaza__texto .h1 { margin-bottom: 40px; }
+.plaza__texto .cuerpo + .cuerpo { margin-top: 24px; }
+.plaza__foto {
+  position: absolute;
+  right: var(--margen);
+  top: 96px;
+  width: 840px;
+  height: 630px;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: 20px;
+}
+.banda {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 274px;
+  background: var(--azul-profundo);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 64px var(--margen) 0;
+}
+.banda div { border-top: 2px solid var(--azul-brisa); padding-top: 24px; }
+.banda dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1.1;
+  color: var(--blanco);
+}
+.banda dd { margin-top: 8px; font-size: 22px; color: var(--sobre-oscuro); }
+
+/* ---------- 3 · por qué aquí ---------- */
+.porque__intro {
+  position: absolute;
+  left: var(--margen);
+  top: 96px;
+  width: 600px;
+}
+.porque__intro .h1 { margin-bottom: 48px; }
+.porque__foto { width: 520px; height: 600px; }
+.razones {
+  position: absolute;
+  left: 840px;
+  right: var(--margen);
+  top: 96px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+  row-gap: 48px;
+}
+.razones li { border-top: 1px solid #DADDE6; padding-top: 32px; }
+.razones .h3 { margin: 20px 0 12px; }
+.razones .cuerpo { font-size: 22px; }
+
+/* ---------- 4 · vecinos ---------- */
+.vecinos__foto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 760px;
+  height: 1080px;
+  object-fit: cover;
+}
+.vecinos__texto {
+  position: absolute;
+  left: 880px;
+  right: var(--margen);
+  top: 120px;
+}
+.vecinos__texto .h1 { margin-bottom: 24px; }
+.vecinos__texto .lead { color: var(--piedra); max-width: 760px; }
+.marcas {
+  margin: 64px 0 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 64px;
+}
+.marcas li {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 1.2;
+  padding: 22px 0;
+  border-bottom: 1px solid #DADDE6;
+  color: var(--azul-profundo);
+}
+.vecinos .pie { left: 880px; }
+
+/* ---------- 5 · espacios ---------- */
+.espacios__texto {
+  position: absolute;
+  left: var(--margen);
+  top: 120px;
+  width: 960px;
+}
+.espacios__texto .h1 { margin-bottom: 32px; }
+.espacios__texto .lead { color: var(--carbon); margin-bottom: 56px; }
+.espacios__texto .h3 { margin-bottom: 24px; }
+.pildoras { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 64px; }
+.pildoras li {
+  background: var(--blanco);
+  border: 1px solid #CFD3DE;
+  border-radius: 9999px;
+  padding: 14px 28px;
+  font-size: 22px;
+  color: var(--carbon);
+}
+.espacios__foto {
+  position: absolute;
+  right: var(--margen);
+  top: 120px;
+  width: 620px;
+  height: 776px;
+  object-position: 50% 40%;
+}
+
+/* ---------- 6 · ubicación ---------- */
+.ubicacion__foto {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1040px;
+  height: 1080px;
+  object-fit: cover;
+}
+.ubicacion__texto {
+  position: absolute;
+  left: 1140px;
+  right: var(--margen);
+  top: 120px;
+}
+.ubicacion__texto .h1 { margin-bottom: 40px; }
+.direccion {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 26px;
+  line-height: 1.45;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+.puntos { margin-bottom: 32px; }
+.puntos li {
+  position: relative;
+  padding-left: 28px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--piedra);
+  margin-bottom: 14px;
+}
+.puntos li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--azul-rio);
+}
+.ubicacion__texto .cuerpo { font-size: 22px; margin-bottom: 40px; }
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 32px;
+  border: 2px solid var(--azul-rio);
+  border-radius: 8px;
+  color: var(--azul-rio);
+  font-size: 24px;
+  font-weight: 500;
+}
+.ubicacion .pie { left: 1140px; }
+
+/* ---------- 7 · cómo rentar ---------- */
+.proceso__texto {
+  position: absolute;
+  left: var(--margen);
+  top: 120px;
+  width: 1000px;
+}
+.proceso__texto .h1 { margin-bottom: 72px; }
+.pasos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; row-gap: 72px; margin-top: 24px; }
+.pasos li { display: flex; gap: 28px; align-items: flex-start; }
+.pasos__numero {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid var(--azul-rio);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--azul-rio);
+  padding-top: 6px;
+}
+.pasos .h3 { margin-bottom: 10px; }
+.pasos .cuerpo { font-size: 24px; }
+.proceso__foto {
+  position: absolute;
+  right: var(--margen);
+  top: 120px;
+  width: 560px;
+  height: 746px;
+  object-position: 55% 50%;
+}
+
+/* ---------- 8 · cierre ---------- */
+.cierre__texto {
+  position: absolute;
+  left: var(--margen);
+  top: 140px;
+  width: 1080px;
+}
+.display--cierre { font-size: 92px; margin-bottom: 40px; }
+.cierre__texto .lead { max-width: 900px; margin-bottom: 72px; }
+.cierre__acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.telefonos { display: flex; align-items: center; gap: 16px; font-size: 28px; }
+.telefonos .icono { color: var(--blanco); }
+.telefonos a { text-decoration: underline; text-underline-offset: 6px; }
+.cierre__marca {
+  position: absolute;
+  right: var(--margen);
+  top: 140px;
+  width: 460px;
+  padding-left: 56px;
+  border-left: 2px solid var(--azul-brisa);
+  color: var(--sobre-oscuro);
+  font-size: 22px;
+  line-height: 1.5;
+}
+.cierre__marca .logo { width: 340px; height: auto; margin-bottom: 40px; }
+.cierre__marca p + p { margin-top: 16px; }
+.cierre__marca p:first-of-type { color: var(--blanco); font-family: var(--font-display); font-weight: 600; font-size: 26px; letter-spacing: .04em; }

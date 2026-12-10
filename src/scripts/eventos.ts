@@ -1,5 +1,6 @@
 /**
- * Medición (SITIO.md): whatsapp_click, phone_click, form_submit, directions_click.
+ * Medición (SITIO.md): whatsapp_click, phone_click, form_submit, directions_click,
+ * más brochure_download.
  * Los enlaces llevan data-evento="..."; el formulario llama a `registrarEvento`.
  * Solo envía si hay GA4 o Plausible configurado en site.config.
  */

@@ -1,4 +1,6 @@
 ---
+import { existsSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import FotoArco from './FotoArco.astro';
 import Icon from './Icon.astro';
 import { site } from '../site.config';
@@ -17,6 +19,12 @@ const giros = [
   'Otro',
 ];
 const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no lo sé'];
+
+/** Brochure comercial (npm run brochure). Si el PDF no existe, no se muestra el botón. */
+const brochurePdf = join(process.cwd(), 'public/brochure-plaza-rio.pdf');
+const brochureMb = existsSync(brochurePdf)
+  ? (statSync(brochurePdf).size / 1_048_576).toLocaleString('es-MX', { maximumFractionDigits: 1 })
+  : '';
 ---
 
 <section id="contacto" class="seccion fondo-rio sobre-oscuro" aria-labelledby="contacto-titulo">
@@ -28,6 +36,24 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
         Díganos qué negocio tiene en mente y le compartimos los espacios disponibles. Sin
         compromiso.
       </p>
+
+      {
+        brochureMb && (
+          <div class="contacto__brochure">
+            <a
+              class="btn btn--inverso"
+              href={url('brochure-plaza-rio.pdf')}
+              download="Plaza-Rio-brochure-comercial.pdf"
+              data-evento="brochure_download"
+              data-ubicacion="contacto"
+            >
+              <Icon name="download" />
+              Descargar brochure
+            </a>
+            <span class="small contacto__brochure-nota">PDF, {brochureMb} MB</span>
+          </div>
+        )
+      }
 
       <FotoArco
         foto="ambiente-local"
@@ -230,6 +256,18 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
   .contacto__texto {
     max-width: 40ch;
     margin-block-start: var(--space-4);
+  }
+
+  .contacto__brochure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-block-start: var(--space-6);
+  }
+
+  .contacto__brochure-nota {
+    color: var(--texto-sobre-oscuro);
   }
 
   .contacto__intro :global(.contacto__foto) {

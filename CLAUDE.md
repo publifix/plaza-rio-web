@@ -9,3 +9,4 @@
 - Fotos de dron: los originales no van al repo; solo versiones WebP en `public/img/dron-*` (2560 px portada, 1600 px las demás, más 960 px).
 - El remolino de la O solo vive dentro del logo y del favicon: no usarlo como trazo decorativo ni separador (decisión del cliente, dic 2026, sustituye la "firma 2" de SITIO.md).
 - Rutas internas siempre con `url()` de `src/lib/utils.ts` (el sitio vive bajo `/plaza-rio-web`).
+- Brochure comercial: `npm run brochure` regenera `public/brochure-plaza-rio.pdf` (láminas 16:9 en `brochure/`, mismos textos y fotos del sitio). Regenerarlo al cambiar textos, datos o fotos.
