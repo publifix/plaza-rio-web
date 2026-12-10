@@ -121,7 +121,7 @@ export const site = {
     /** Ubicación: DJI_0289, la plaza sobre el boulevard con Boca del Río y el mar. Variantes -960/-1600.webp */
     ubicacionDron: 'img/dron-0289',
     /** Imagen Open Graph 1200×630 (dron real + logo negativo), ruta dentro de public/. */
-    ogImage: '',
+    ogImage: 'og-plaza-rio.jpg',
   },
 
   analitica: {

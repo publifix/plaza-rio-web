@@ -11,7 +11,8 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
-  build: { format: 'directory' },
+  // CSS incrustado en el HTML: evita hojas que bloquean el primer pintado (Lighthouse).
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (page) => !/\/(gracias|404)\/?$/.test(page),
