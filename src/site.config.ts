@@ -19,7 +19,7 @@ export const site = {
   contacto: {
     /** WhatsApp de arrendamiento, 10 dígitos, p. ej. '2291234567' (BLOQUEA). */
     whatsapp: '2291509970',
-    /** Teléfonos de oficina, 10 dígitos cada uno (BLOQUEA si no hay ninguno). */
+    /** Teléfonos de oficina, 10 dígitos cada uno (BLOQUEA). El primero va al JSON-LD. */
     telefonos: ['2291307456', '2291307780'] as string[],
     /** Correo de arrendamiento (BLOQUEA). */
     correo: '',

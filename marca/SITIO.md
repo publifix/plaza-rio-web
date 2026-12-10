@@ -70,8 +70,8 @@ No usar: carruseles automáticos, pop-ups, contadores animados, stock de centros
 ### 1. Hero
 
 - Eyebrow: LOCALES EN RENTA · BOCA DEL RÍO
-- H1: **ABRA SU NEGOCIO DONDE BOCA DEL RÍO YA PASA**
-- Texto: Plaza Rio está sobre el Blvd. Miguel Alemán, el camino diario entre Alvarado, Medellín y Boca del Río. Bancos, servicios y comercios ya atraen clientes todos los días. Solo falta su negocio.
+- H1: **ABRA SU NEGOCIO EN EL CORAZÓN DE BOCA DEL RÍO**
+- Texto: En el camino diario entre Veracruz y la Riviera Veracruzana. Servicios y comercios que atraen clientes todos los días.
 - Botón primario: **Ver espacios disponibles** → `#espacios`
 - Botón secundario: **Escribir por WhatsApp**
 
@@ -184,7 +184,7 @@ Oculta hasta confirmar: "¿Rentan oficinas?" (torre Plaza Rio LF).
   - Mensaje (placeholder: "Cuéntenos un poco de su negocio")
   - Casilla *: Acepto el [aviso de privacidad](/aviso-de-privacidad)
   - Botón: **Enviar solicitud**
-- Debajo: ¿Prefiere WhatsApp? Escríbanos al [número por confirmar].
+- Debajo: ¿Prefiere WhatsApp? Botón sol **WhatsApp 229 150 9970**. Teléfonos de oficina, clicables: 229 130 7456 · 229 130 7780.
 - Errores: "Escriba su nombre." · "Escriba un teléfono de 10 dígitos." · "Elija el giro de su negocio." · "Acepte el aviso de privacidad para continuar."
 - Envío: servicio de formularios estático (Formspree, Netlify Forms o similar) [destino por confirmar], con honeypot anti-spam.
 - `/gracias`: **Gracias, [Nombre].** Recibimos su solicitud y le contactaremos pronto. Mientras tanto, puede escribirnos por WhatsApp. Botón: Volver al inicio.
@@ -194,7 +194,9 @@ Oculta hasta confirmar: "¿Rentan oficinas?" (torre Plaza Rio LF).
 - Logo negativo
 - Plaza Rio · Centro comercial y financiero
 - Blvd. Miguel Alemán #3151, Zona Centro, 94293 Boca del Río, Ver.
-- Tel. [por confirmar] · [correo por confirmar] · Atención: [horario por confirmar]
+- Botón **WhatsApp 229 150 9970**
+- Tel. 229 130 7456 · Tel. 229 130 7780 (clicables)
+- [correo por confirmar] · Atención: [horario por confirmar]
 - Aviso de privacidad
 - © {año en curso} Plaza Rio. Las marcas mencionadas pertenecen a sus respectivos dueños.
 
@@ -218,11 +220,16 @@ Oculta hasta confirmar: "¿Rentan oficinas?" (torre Plaza Rio LF).
 - Open Graph: og:title = title, og:description = meta, og:image 1200×630 (dron real + logo negativo), og:locale es_MX.
 - Canonical, `sitemap.xml`, `robots.txt`, favicons de `marca/favicon/`, `theme-color` #283890.
 
+## Datos de contacto confirmados (dic 2026)
+
+- WhatsApp: 229 150 9970 (wa.me/522291509970)
+- Teléfonos de oficina: 229 130 7456 y 229 130 7780
+
 ## Datos por confirmar
 
 | Dato | Dónde | Si no llega |
 | --- | --- | --- |
-| WhatsApp, teléfono y correo de arrendamiento | Nav, hero, contacto, footer, JSON-LD | **Bloquea** publicación |
+| Correo de arrendamiento | Contacto, footer | **Bloquea** publicación |
 | Razón social y domicilio del responsable | Aviso de privacidad | **Bloquea** formulario |
 | Dominio | SEO, canonical | **Bloquea** publicación |
 | Fotos/video de dron procesados | Hero, La plaza, Ubicación | Placeholder neutro |

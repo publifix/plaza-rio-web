@@ -22,7 +22,7 @@ export function whatsappHref(): string {
   return `https://wa.me/${numero}?text=${encodeURIComponent(site.contacto.mensajeWhatsapp)}`;
 }
 
-/** Enlace tel: o '' si no hay número. */
+/** Enlace tel: o '' si no hay teléfono. */
 export function telefonoHref(valor: string): string {
   const n = digitos(valor);
   return n ? `tel:+52${n.slice(-10)}` : '';

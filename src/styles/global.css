@@ -327,6 +327,26 @@ button {
   --btn-fg: var(--carbon);
 }
 
+/* Teléfonos clicables (footer y contacto): área táctil de 44 px */
+.telefonos {
+  display: grid;
+  gap: 0;
+}
+
+.telefono {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.telefono svg {
+  flex: none;
+}
+
 .btn[aria-disabled='true'],
 .btn:disabled {
   opacity: 0.55;

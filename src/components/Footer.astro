@@ -1,12 +1,12 @@
 ---
-import { site } from '../site.config';
 import Icon from './Icon.astro';
+import { site } from '../site.config';
 import { direccionCompleta, formatoTelefono, telefonoHref, url, whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
 const { correo, horarioAtencion, telefonos } = site.contacto;
+const tels = telefonos.filter((t) => telefonoHref(t));
 const contacto = [
-  ...telefonos.map((t) => ({ texto: `Oficina ${formatoTelefono(t)}`, href: telefonoHref(t), evento: 'phone_click' })),
   correo ? { texto: correo, href: `mailto:${correo}`, evento: '' } : null,
   horarioAtencion ? { texto: `Atención: ${horarioAtencion}`, href: '', evento: '' } : null,
 ].filter((x): x is { texto: string; href: string; evento: string } => x !== null);
@@ -27,16 +27,30 @@ const anio = new Date().getFullYear();
       {
         wa && (
           <a
-            class="btn btn--inverso pie__wa"
+            class="btn btn--inverso"
             href={wa}
             target="_blank"
             rel="noopener"
             data-evento="whatsapp_click"
             data-ubicacion="footer"
           >
-            <Icon name="message-circle" size={20} />
+            <Icon name="message-circle" />
             WhatsApp {formatoTelefono(site.contacto.whatsapp)}
           </a>
+        )
+      }
+      {
+        tels.length > 0 && (
+          <ul role="list" class="telefonos" aria-label="Teléfonos de oficina">
+            {tels.map((t) => (
+              <li>
+                <a class="telefono" href={telefonoHref(t)} data-evento="phone_click" data-ubicacion="footer">
+                  <Icon name="phone" size={20} />
+                  Tel. {formatoTelefono(t)}
+                </a>
+              </li>
+            ))}
+          </ul>
         )
       }
       {
@@ -108,24 +122,16 @@ const anio = new Date().getFullYear();
     max-width: 34ch;
   }
 
-  .pie__wa {
-    margin-block: var(--space-2) var(--space-4);
-  }
-
-  .pie a.pie__wa:hover {
-    color: var(--azul-profundo);
-  }
-
   .pie__contacto {
     display: grid;
     gap: var(--space-1);
   }
 
-  .pie a {
+  .pie a:not(.btn) {
     color: var(--blanco);
   }
 
-  .pie a:hover {
+  .pie a:not(.btn):hover {
     color: var(--azul-bruma);
   }
 
