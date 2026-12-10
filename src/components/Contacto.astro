@@ -21,7 +21,7 @@ const giros = [
 const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no lo sé'];
 
 /** Brochure comercial (npm run brochure). Si el PDF no existe, no se muestra el botón. */
-const brochurePdf = join(process.cwd(), 'public/brochure-plaza-rio.pdf');
+const brochurePdf = join(process.cwd(), 'public/brochure-comercial-plaza-rio.pdf');
 const brochureMb = existsSync(brochurePdf)
   ? (statSync(brochurePdf).size / 1_048_576).toLocaleString('es-MX', { maximumFractionDigits: 1 })
   : '';
@@ -42,8 +42,8 @@ const brochureMb = existsSync(brochurePdf)
           <div class="contacto__brochure">
             <a
               class="btn btn--inverso"
-              href={url('brochure-plaza-rio.pdf')}
-              download="Plaza-Rio-brochure-comercial.pdf"
+              href={url('brochure-comercial-plaza-rio.pdf')}
+              download="Brochure comercial Plaza Rio.pdf"
               data-evento="brochure_download"
               data-ubicacion="contacto"
             >
