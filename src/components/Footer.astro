@@ -1,5 +1,4 @@
 ---
-import Ola from './Ola.astro';
 import { site } from '../site.config';
 import { direccionCompleta, formatoTelefono, telefonoHref, url } from '../lib/utils';
 
@@ -20,7 +19,6 @@ const anio = new Date().getFullYear();
         <img src={url('/logo/plazario-logo-negativo.svg')} alt="Plaza Rio" width="171" height="50" loading="lazy" />
       </a>
       <p class="pie__lema">{site.nombre} · {site.descripcionCorta}</p>
-      <Ola class="pie__ola" ancho={160} />
     </div>
 
     <div class="pie__datos">
@@ -80,10 +78,6 @@ const anio = new Date().getFullYear();
     font-family: var(--font-display);
     font-weight: 400;
     font-size: 1.125rem;
-  }
-
-  .pie__ola {
-    margin-block-start: var(--space-6);
   }
 
   .pie__datos {
