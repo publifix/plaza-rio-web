@@ -2,9 +2,10 @@
 import FotoArco from './FotoArco.astro';
 import Icon from './Icon.astro';
 import { site } from '../site.config';
-import { formatoTelefono, url, whatsappHref } from '../lib/utils';
+import { formatoTelefono, telefonoHref, url, whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
+const tels = site.contacto.telefonos.filter((t) => telefonoHref(t));
 const endpoint = site.formulario.endpoint;
 
 const giros = [
@@ -175,20 +176,40 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
     </div>
 
     {
-      wa && (
-        <p class="contacto__wa">
-          ¿Prefiere WhatsApp? Escríbanos al{' '}
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener"
-            data-evento="whatsapp_click"
-            data-ubicacion="contacto"
-          >
-            {formatoTelefono(site.contacto.whatsapp)}
-          </a>
-          .
-        </p>
+      (wa || tels.length > 0) && (
+        <div class="contacto__directo">
+          {wa && (
+            <div class="contacto__wa">
+              <p>¿Prefiere WhatsApp?</p>
+              <a
+                class="btn btn--acento"
+                href={wa}
+                target="_blank"
+                rel="noopener"
+                data-evento="whatsapp_click"
+                data-ubicacion="contacto"
+              >
+                <Icon name="message-circle" />
+                WhatsApp {formatoTelefono(site.contacto.whatsapp)}
+              </a>
+            </div>
+          )}
+          {tels.length > 0 && (
+            <div class="contacto__tels">
+              <p id="contacto-oficina">Teléfonos de oficina</p>
+              <ul role="list" class="telefonos" aria-labelledby="contacto-oficina">
+                {tels.map((t) => (
+                  <li>
+                    <a class="telefono" href={telefonoHref(t)} data-evento="phone_click" data-ubicacion="contacto">
+                      <Icon name="phone" size={20} />
+                      {formatoTelefono(t)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       )
     }
   </div>
@@ -217,17 +238,26 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
     background: var(--azul-profundo);
   }
 
-  .contacto__wa {
+  .contacto__directo {
     grid-column: 2;
-    margin-block-start: calc(-1 * var(--space-4));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--space-6) var(--space-10);
   }
 
-  .contacto__wa a {
+  .contacto__wa,
+  .contacto__tels {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+
+  .contacto__directo .telefono {
     color: var(--blanco);
-    font-weight: 700;
   }
 
-  .contacto__wa a:hover {
+  .contacto__directo .telefono:hover {
     color: var(--azul-bruma);
   }
 
@@ -410,9 +440,8 @@ const tamanos = ['Menos de 50 m²', '50 a 100 m²', 'Más de 100 m²', 'Aún no 
       display: none;
     }
 
-    .contacto__wa {
+    .contacto__directo {
       grid-column: 1;
-      margin-block-start: 0;
     }
   }
 
