@@ -20,7 +20,7 @@ import { preguntasFrecuentes } from '../lib/preguntas';
 const inicio = new URL(url('/'), Astro.site).href;
 const d = site.direccion;
 const imagen = site.medios.heroDron
-  ? new URL(url(`${site.medios.heroDron}-1920.webp`), Astro.site).href
+  ? new URL(url(`${site.medios.heroDron}-1600.webp`), Astro.site).href
   : undefined;
 
 const centro: Record<string, unknown> = {

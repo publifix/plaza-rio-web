@@ -2,11 +2,10 @@
 import MediaDron from './MediaDron.astro';
 import Icon from './Icon.astro';
 import { site } from '../site.config';
-import { url, whatsappHref } from '../lib/utils';
+import { whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
-const { heroDron, heroVideo } = site.medios;
-const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
+const { heroDron } = site.medios;
 ---
 
 <section id="inicio" class="hero sobre-oscuro" aria-labelledby="hero-titulo">
@@ -14,24 +13,11 @@ const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
     <MediaDron
       src={heroDron}
       alt="Vista aérea de Plaza Rio sobre el Blvd. Miguel Alemán, Boca del Río"
+      anchos={[960, 1600, 2560]}
+      sizes="(max-aspect-ratio: 1/1) 180vw, 100vw"
+      enfoque="50% 35%"
       prioridad
     />
-    {
-      heroVideo && (
-        <video
-          class="hero__video"
-          src={url(heroVideo)}
-          poster={poster}
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="none"
-          aria-hidden="true"
-          data-hero-video
-        />
-      )
-    }
   </div>
   <div class="hero__velo" aria-hidden="true"></div>
 
@@ -82,26 +68,45 @@ const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
     z-index: -2;
   }
 
-  .hero__video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 
   /* Overlay azul-profundo al 45 % bajo el texto (SITIO.md) */
+  /*
+   * Overlay azul-profundo al 45 % sobre toda la foto (SITIO.md) y, solo detrás
+   * de la columna de texto, un velo de legibilidad del mismo azul para que el
+   * texto blanco cumpla AA sobre los techos blancos de la toma.
+   */
   .hero__velo {
     z-index: -1;
-    background: rgb(26 36 99 / 0.45);
+    background:
+      linear-gradient(
+        90deg,
+        rgb(26 36 99 / 0.6) 0%,
+        rgb(26 36 99 / 0.55) 40%,
+        rgb(26 36 99 / 0) 68%
+      ),
+      rgb(26 36 99 / 0.45);
+  }
+
+  @media (max-width: 899px) {
+    .hero__velo {
+      background:
+        linear-gradient(
+          0deg,
+          rgb(26 36 99 / 0.55) 0%,
+          rgb(26 36 99 / 0.5) 62%,
+          rgb(26 36 99 / 0) 82%
+        ),
+        rgb(26 36 99 / 0.45);
+    }
   }
 
   .hero__contenido {
     padding-block: clamp(96px, 14vh, 160px) clamp(48px, 9vh, 96px);
   }
 
+  /* Sobre foto, el eyebrow va en blanco: el azul claro no alcanza AA sobre la toma */
   .hero__eyebrow {
-    color: var(--texto-sobre-oscuro);
+    color: var(--blanco);
   }
 
   .hero__titulo {
@@ -111,6 +116,11 @@ const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
   .hero__texto {
     max-width: 52ch;
     margin-block-start: var(--space-6);
+  }
+
+  /* Sobre el velo azul, el primario lleva borde blanco para destacarse del fondo */
+  .hero__acciones .btn:not(.btn--inverso) {
+    --btn-borde: var(--blanco);
   }
 
   .hero__acciones {
@@ -123,22 +133,5 @@ const poster = heroDron ? url(`${heroDron}-1920.webp`) : undefined;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero__video {
-      display: none;
-    }
-  }
 </style>
 
-<script>
-  // Pausa el video fuera de pantalla; sin video con movimiento reducido.
-  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
-  if (video) {
-    const reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !reducido.matches) video.play().catch(() => {});
-      else video.pause();
-    });
-    obs.observe(video);
-  }
-</script>

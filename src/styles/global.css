@@ -46,7 +46,6 @@ body {
 
 img,
 svg,
-video,
 iframe {
   display: block;
   max-width: 100%;
