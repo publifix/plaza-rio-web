@@ -16,6 +16,8 @@ interface Props {
   enfoque?: string;
   class?: string;
   prioridad?: boolean;
+  /** Ancho / alto de la toma. Dron: 4:3; portada a nivel de piso: 16:10. */
+  proporcion?: number;
 }
 
 const {
@@ -26,12 +28,12 @@ const {
   enfoque = '50% 50%',
   class: className,
   prioridad = false,
+  proporcion = 4 / 3,
 } = Astro.props;
 
 const mayor = Math.max(...anchos);
 const srcset = anchos.map((a) => `${url(`${src}-${a}.webp`)} ${a}w`).join(', ');
-// Todas las tomas de dron son 4:3
-const alto = Math.round((mayor * 3) / 4);
+const alto = Math.round(mayor / proporcion);
 ---
 
 {

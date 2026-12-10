@@ -111,8 +111,9 @@ export const site = {
      * Fotos reales de dron (Drive "Drone Plaza rio" / 101MEDIA), cielo corregido.
      * Ruta base dentro de public/ sin extensión. El sitio no usa video.
      */
-    /** Portada: DJI_0292. Variantes -960/-1600/-2560.webp */
-    heroDron: 'img/dron-0292',
+    /** Portada: DJI_0300, ala de arcos blancos con el Blvd. Miguel Alemán; cielo
+     *  corregido, recorte 16:10. Variantes -960/-1600/-2560.webp */
+    portada: 'img/dron-0300',
     /** La plaza: DJI_0299, fachada con arcos y cúpula. Variantes -960/-1600.webp */
     fachadaDron: 'img/dron-0299',
     /** Ubicación: DJI_0289, la plaza sobre el boulevard con Boca del Río y el mar. Variantes -960/-1600.webp */

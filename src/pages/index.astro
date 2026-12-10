@@ -19,8 +19,8 @@ import { preguntasFrecuentes } from '../lib/preguntas';
 
 const inicio = new URL(url('/'), Astro.site).href;
 const d = site.direccion;
-const imagen = site.medios.heroDron
-  ? new URL(url(`${site.medios.heroDron}-1600.webp`), Astro.site).href
+const imagen = site.medios.portada
+  ? new URL(url(`${site.medios.portada}-1600.webp`), Astro.site).href
   : undefined;
 
 const centro: Record<string, unknown> = {

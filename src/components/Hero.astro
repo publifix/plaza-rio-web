@@ -5,17 +5,18 @@ import { site } from '../site.config';
 import { whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
-const { heroDron } = site.medios;
+const { portada } = site.medios;
 ---
 
 <section id="inicio" class="hero sobre-oscuro" aria-labelledby="hero-titulo">
   <div class="hero__media">
     <MediaDron
-      src={heroDron}
-      alt="Vista aérea de Plaza Rio sobre el Blvd. Miguel Alemán, Boca del Río"
+      src={portada}
+      alt="Vista aérea de Plaza Rio: el ala de arcos blancos y su estacionamiento junto al Blvd. Miguel Alemán"
       anchos={[960, 1600, 2560]}
-      sizes="(max-aspect-ratio: 1/1) 180vw, 100vw"
-      enfoque="50% 35%"
+      proporcion={16 / 10}
+      sizes="(max-aspect-ratio: 1/1) 300vw, 100vw"
+      enfoque="62% 50%"
       prioridad
     />
   </div>
@@ -133,5 +134,12 @@ const { heroDron } = site.medios;
     }
   }
 
+
+  /* En vertical la foto se recorta a lo ancho: centrar la fachada con óculo */
+  @media (max-aspect-ratio: 1/1) {
+    .hero__media :global(.media-dron) {
+      object-position: 80% 50% !important;
+    }
+  }
 </style>
 
