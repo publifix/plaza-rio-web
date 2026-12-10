@@ -5,17 +5,19 @@ import { site } from '../site.config';
 import { whatsappHref } from '../lib/utils';
 
 const wa = whatsappHref();
-const { heroDron } = site.medios;
+const { portada, portadaVertical } = site.medios;
 ---
 
 <section id="inicio" class="hero sobre-oscuro" aria-labelledby="hero-titulo">
   <div class="hero__media">
     <MediaDron
-      src={heroDron}
-      alt="Vista aérea de Plaza Rio sobre el Blvd. Miguel Alemán, Boca del Río"
+      src={portada}
+      alt="Plaza Rio: portales con arcos blancos, cúpula y estacionamiento, con una palmera en primer plano"
       anchos={[960, 1600, 2560]}
-      sizes="(max-aspect-ratio: 1/1) 180vw, 100vw"
-      enfoque="50% 35%"
+      proporcion={16 / 10}
+      sizes="100vw"
+      enfoque="50% 50%"
+      vertical={{ src: portadaVertical, anchos: [640, 960, 1280], enfoque: '69% 50%' }}
       prioridad
     />
   </div>

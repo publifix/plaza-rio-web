@@ -111,8 +111,11 @@ export const site = {
      * Fotos reales de dron (Drive "Drone Plaza rio" / 101MEDIA), cielo corregido.
      * Ruta base dentro de public/ sin extensión. El sitio no usa video.
      */
-    /** Portada: DJI_0292. Variantes -960/-1600/-2560.webp */
-    heroDron: 'img/dron-0292',
+    /** Portada: foto a nivel de piso (Osmo Action 0196) con la palmera y los
+     *  portales. Recorte 16:10 (-960/-1600/-2560.webp) y otro para pantallas
+     *  verticales (-640/-960/-1280.webp). */
+    portada: 'img/piso-0196-ancha',
+    portadaVertical: 'img/piso-0196-vertical',
     /** La plaza: DJI_0299, fachada con arcos y cúpula. Variantes -960/-1600.webp */
     fachadaDron: 'img/dron-0299',
     /** Ubicación: DJI_0289, la plaza sobre el boulevard con Boca del Río y el mar. Variantes -960/-1600.webp */

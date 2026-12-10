@@ -16,6 +16,10 @@ interface Props {
   enfoque?: string;
   class?: string;
   prioridad?: boolean;
+  /** Ancho / alto de la toma. Dron: 4:3; portada: 16:10. */
+  proporcion?: number;
+  /** Recorte distinto para pantallas verticales (dirección de arte con <picture>). */
+  vertical?: { src: string; anchos: number[]; enfoque?: string };
 }
 
 const {
@@ -26,16 +30,39 @@ const {
   enfoque = '50% 50%',
   class: className,
   prioridad = false,
+  proporcion = 4 / 3,
+  vertical,
 } = Astro.props;
+const srcsetVertical = vertical
+  ? vertical.anchos.map((a) => `${url(`${vertical.src}-${a}.webp`)} ${a}w`).join(', ')
+  : '';
 
 const mayor = Math.max(...anchos);
 const srcset = anchos.map((a) => `${url(`${src}-${a}.webp`)} ${a}w`).join(', ');
-// Todas las tomas de dron son 4:3
-const alto = Math.round((mayor * 3) / 4);
+const alto = Math.round(mayor / proporcion);
 ---
 
 {
-  src ? (
+  src && vertical ? (
+    <picture
+      class:list={['media-dron__marco', className]}
+      style={`--enfoque:${enfoque};--enfoque-vertical:${vertical.enfoque ?? enfoque}`}
+    >
+      <source media="(max-aspect-ratio: 1/1)" srcset={srcsetVertical} sizes="100vw" />
+      <img
+        class="media-dron media-dron--dirigida"
+        src={url(`${src}-${anchos.includes(1600) ? 1600 : mayor}.webp`)}
+        srcset={srcset}
+        sizes={sizes}
+        width={mayor}
+        height={alto}
+        alt={alt}
+        loading={prioridad ? 'eager' : 'lazy'}
+        fetchpriority={prioridad ? 'high' : undefined}
+        decoding={prioridad ? 'sync' : 'async'}
+      />
+    </picture>
+  ) : src ? (
     <img
       class:list={['media-dron', className]}
       src={url(`${src}-${anchos.includes(1600) ? 1600 : mayor}.webp`)}
@@ -60,6 +87,22 @@ const alto = Math.round((mayor * 3) / 4);
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .media-dron__marco {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .media-dron--dirigida {
+    object-position: var(--enfoque);
+  }
+
+  @media (max-aspect-ratio: 1/1) {
+    .media-dron--dirigida {
+      object-position: var(--enfoque-vertical);
+    }
   }
 
   .media-dron--pendiente {
