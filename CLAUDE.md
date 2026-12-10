@@ -4,6 +4,7 @@
 - Español de México, de usted, sin emojis. Cifras con separador de miles.
 - Dato sin confirmar → `src/site.config.ts`, vacío = no se renderiza. Nunca publicar marcadores como "por confirmar".
 - La plaza solo se muestra con fotos reales (dron o a nivel de piso, sin edición generativa); las fotos de `public/img/` son planos cerrados de apoyo y nunca se rotulan como Plaza Rio.
+- Excepción (decisión del cliente, dic 2026): los arcos de apoyo (`FotoArco`) pueden llevar imágenes de ambiente generadas en ElevenLabs a partir de fotos reales de la plaza (`public/img/ambiente-*`). Nunca como foto principal de la plaza (portada, La plaza, Ubicación) ni rotuladas como Plaza Rio.
 - El sitio no usa video (decisión del cliente, dic 2026, sustituye el video del hero de SITIO.md). Portada: foto a nivel de piso Osmo Action 0196, con un recorte 16:10 y otro vertical para móvil.
 - Fotos de dron: los originales no van al repo; solo versiones WebP en `public/img/dron-*` (2560 px portada, 1600 px las demás, más 960 px).
 - El remolino de la O solo vive dentro del logo y del favicon: no usarlo como trazo decorativo ni separador (decisión del cliente, dic 2026, sustituye la "firma 2" de SITIO.md).
